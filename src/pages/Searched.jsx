@@ -1,122 +1,96 @@
-/* eslint-disable react/no-unescaped-entities */
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
-import BottomMenu from '../components/layout/BottomMenu'
-import { useParams } from "react-router-dom";
-import { searchResult } from "../Api/product";
-import { useState , useEffect } from "react";
-import { Link } from "react-router-dom";
+import Footer from "../components/layout/Footer";
+import InfiniteProductList from "../components/product/InfiniteProductList";
+import useInfiniteProducts from "../hooks/useInfiniteProducts";
+import BuyerLocationBar from "../components/map/BuyerLocationBar";
+import useUserLocation from "../hooks/useUserLocation";
+import { fetchProductPage } from "../Api/shop";
+import { Search, ArrowLeft } from "lucide-react";
+
+const PAGE_SIZE = 12;
 
 export default function Searched() {
-  const [products, setProducts] = useState([]);
   const { productname } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { location } = useUserLocation();
+  // "nearest" only makes sense once we know where the buyer is.
+  const sort = location || searchParams.get("sort") !== "nearest" ? searchParams.get("sort") || "" : "";
+  const coords = location ? `${location.lat},${location.lng}` : "";
 
-  async function getproduct() {
-    try {
-      const res = await searchResult(productname);
-      setProducts(res);
-      return res;
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  }
-+
-  useEffect(() => {
-    getproduct();
-  }, [productname]);
+  const list = useInfiniteProducts(`search:${productname}:${sort}:${coords}`, (page, signal) =>
+    fetchProductPage({
+      search: productname,
+      params: {
+        page,
+        limit: PAGE_SIZE,
+        sort: sort || undefined,
+        lat: location?.lat,
+        lng: location?.lng,
+      },
+      signal,
+    })
+  );
 
-  getproduct();
+  // The sort lives in the URL so it survives refresh, back and link sharing.
+  const handleSort = (value) =>
+    setSearchParams(value ? { sort: value } : {}, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar filter={false} />
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white">
+      <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 md:pt-28 pt-7  pb-10">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">Search Results</h1>
-
-          <p className="text-gray-500 mt-2">
-            Showing results for:
-            <span className="font-semibold text-black ml-2">
-              &rdquo;{productname}"
-            </span>
-          </p>
-        </div>
-
-        {/* Results Count */}
-        <div className="mb-6">
-          <p className="text-gray-600">
-            {products.length} Product{products.length !== 1 ? "s" : ""} Found
-          </p>
-        </div>
-
-        {/* Products Grid */}
-        {products.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {products.map((product) => (
-              <div
-                key={product._id || product.id}
-                className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border"
-              >
-                {/* Product Image */}
-                <div className="h-56 bg-gray-100">
-                  <img
-                    src={
-                      product?.images?.[0]?.name ||
-                      "https://via.placeholder.com/300x300?text=No+Image"
-                    }
-                    alt={product.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Product Info */}
-                <div className="p-4">
-                  <h2 className="font-semibold text-lg text-gray-800 line-clamp-2">
-                    {product.name}
-                  </h2>
-
-                  <p className="text-sm text-gray-500 mt-1">
-                    {product.brand || "No Brand"}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="text-2xl font-bold text-green-600">
-                      ₹{product.price}
-                    </span>
-
-                    <span
-                      className={`text-xs px-2 py-1 rounded-full ${
-                        product.stock > 0
-                          ? "bg-green-100 text-green-700"
-                          : "bg-red-100 text-red-700"
-                      }`}
-                    >
-                      {product.stock > 0 ? "In Stock" : "Out of Stock"}
-                    </span>
-                  </div>
-                  <Link to={`/productDetails/${product._id}`}>
-                  <button className="w-full mt-4 bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
-                    View Product
-                  </button>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-            <h2 className="text-xl font-semibold text-gray-700">
-              No Products Found
-            </h2>
-
-            <p className="text-gray-500 mt-2">
-              Try searching with different keywords.
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <Link to="/store" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0ea5e9] hover:underline mb-2">
+              <ArrowLeft size={14} /> Back to Store
+            </Link>
+            <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2">
+              <Search className="text-[#dc143c]" /> Search Results
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Showing matching items for{" "}
+              <span className="font-bold text-slate-900 dark:text-white">&ldquo;{productname}&rdquo;</span>
             </p>
           </div>
-        )}
-      </div>
-       <BottomMenu/>
+
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-bold text-slate-400" aria-live="polite">
+              {list.page > 0 ? `${list.total} items found` : "Searching..."}
+            </span>
+            <select
+              value={sort}
+              onChange={(e) => handleSort(e.target.value)}
+              aria-label="Sort results"
+              className="px-3 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-white/10"
+            >
+              <option value="">Sort: Relevant</option>
+              {location && <option value="nearest">Nearest shop first</option>}
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="best_selling">Best Selling</option>
+            </select>
+          </div>
+        </div>
+
+        <BuyerLocationBar />
+
+        <InfiniteProductList
+          list={list}
+          showDistance
+          emptyTitle={`No products found for “${productname}”`}
+          emptyMessage="Check the spelling or try a broader term like “Jacket”, “Watch” or “Tech”."
+          emptyActions={
+            <Link to="/store" className="px-5 py-2.5 rounded-xl bg-[#dc143c] text-white text-xs font-bold">
+              Browse Full Catalog
+            </Link>
+          }
+        />
+      </main>
+
+      <Footer />
     </div>
   );
 }

@@ -1,122 +1,129 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-// import { useState } from 'react';
-// import { Heart, ArrowLeft, ShoppingBag } from 'lucide-react';
+import { useState, useEffect, useCallback } from "react";
+import { Heart, ShoppingBag, ArrowLeft } from "lucide-react";
 import Navbar from "../components/layout/Navbar";
-import BottomMenu from "../components/layout/BottomMenu";
 import Footer from "../components/layout/Footer";
+import ProductGrid from "../components/product/ProductGrid";
+import EmptyState from "../components/ui/EmptyState";
+import { toast } from "../components/ui/toast";
+import { useDispatch } from "react-redux";
+import { refreshCart, setWishlist } from "../redux/features/shop";
+import { getWishlist, removeFromWishlist } from "../Api/wishlist";
+import { addToCart } from "../Api/cart";
 import useSession from "../hooks/useSession";
-import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Empty from "../components/common/Empty";
-// import ProductCard from '../components/product/ProductCard';
 
 export default function Wishlist() {
+  const [wishlistItems, setWishlistItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [movingAll, setMovingAll] = useState(false);
+
   const { getSession } = useSession();
   const user = getSession();
+  const userId = user?._id || user?.id;
   const navigate = useNavigate();
-  const products = false; //later use fetch data and use that
-  // Mock data - in a real app, this would come from a Global State (Redux/Context)
-  // const [likedProducts, setLikedProducts] = useState([
-  //   {
-  //     id: 1,
-  //     name: "Premium Wireless Headphones",
-  //     price: 299.99,
-  //     rating: 4.8,
-  //     reviews: 124,
-  //     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
-  //     badge: "Sale"
-  //   },
-  //   {
-  //     id: 2,
-  //     name: "Minimalist Leather Watch",
-  //     price: 150.00,
-  //     rating: 4.5,
-  //     reviews: 89,
-  //     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
-  //   }
-  // ]);
-  useEffect(() => {
-    if (!user) {
-      navigate("/auth");
+  const dispatch = useDispatch();
+
+  const loadWishlist = useCallback(async () => {
+    try {
+      setLoading(true);
+      const items = await getWishlist();
+      setWishlistItems(items || []);
+    } catch (err) {
+      console.error("Wishlist load error:", err);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
-  return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <Navbar filter={false} />
-      {/* card navigator */}
-      <Link to={"/cart"}>
-        <div className="h-20 w-full bg-yellow-400 flex items-center mt-20 justify-between px-5">
-          <p className="font-bold text-xl text-blue-600">VIEW CART</p>
-          <svg
-            width={35}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="rgba(38,53,185,1)"
-          >
-            <path d="M4.00436 6.41686L0.761719 3.17422L2.17593 1.76001L5.41857 5.00265H20.6603C21.2126 5.00265 21.6603 5.45037 21.6603 6.00265C21.6603 6.09997 21.6461 6.19678 21.6182 6.29L19.2182 14.29C19.0913 14.713 18.7019 15.0027 18.2603 15.0027H6.00436V17.0027H17.0044V19.0027H5.00436C4.45207 19.0027 4.00436 18.5549 4.00436 18.0027V6.41686ZM6.00436 7.00265V13.0027H17.5163L19.3163 7.00265H6.00436ZM5.50436 23.0027C4.67593 23.0027 4.00436 22.3311 4.00436 21.5027C4.00436 20.6742 4.67593 20.0027 5.50436 20.0027C6.33279 20.0027 7.00436 20.6742 7.00436 21.5027C7.00436 22.3311 6.33279 23.0027 5.50436 23.0027ZM17.5044 23.0027C16.6759 23.0027 16.0044 22.3311 16.0044 21.5027C16.0044 20.6742 16.6759 20.0027 17.5044 20.0027C18.3328 20.0027 19.0044 20.6742 19.0044 21.5027C19.0044 22.3311 18.3328 23.0027 17.5044 23.0027Z"></path>
-          </svg>
-        </div>
-      </Link>
-      {/* linked products */}
-      {products && products.length > 0 ? (
-        "show products"
-      ) : (
-        <Empty name="Product" message="Empty Wishlist" fnc={()=>{alert("Let's go.")}} />
-      )}
+  // Stable dependency on userId
+  useEffect(() => {
+    if (!userId) {
+      navigate("/auth");
+      return;
+    }
+    loadWishlist();
+  }, [userId, loadWishlist, navigate]);
 
-      <div className="hidden md:block">
-        <Footer />
-      </div>
-      <BottomMenu />
+  const handleWishlistChange = (productId, inWishlist) => {
+    if (!inWishlist) {
+      setWishlistItems((prev) => prev.filter((p) => (p._id || p) !== productId));
+    }
+  };
+
+  const handleMoveAllToCart = async () => {
+    if (wishlistItems.length === 0) return;
+    try {
+      setMovingAll(true);
+      for (const item of wishlistItems) {
+        await addToCart(item._id, 1);
+        await removeFromWishlist(item._id);
+      }
+      setWishlistItems([]);
+      dispatch(setWishlist([]));
+      dispatch(refreshCart());
+      toast.success("Moved to your bag");
+      navigate("/cart");
+    } catch (e) {
+      toast.error(e?.message || "Could not move every item");
+      loadWishlist();
+    } finally {
+      setMovingAll(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+      <Navbar />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
+              <Heart className="text-[#991b1b] fill-[#991b1b]" /> Saved Wishlist
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              {wishlistItems.length} curated items bookmarked
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {wishlistItems.length > 0 && (
+              <button
+                onClick={handleMoveAllToCart}
+                disabled={movingAll}
+                className="px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                <ShoppingBag size={14} />
+                {movingAll ? "Moving to Bag..." : "Move All to Bag"}
+              </button>
+            )}
+
+            <Link
+              to="/store"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b]"
+            >
+              <ArrowLeft size={14} /> Back to Catalog
+            </Link>
+          </div>
+        </div>
+
+        {loading || wishlistItems.length > 0 ? (
+          <ProductGrid
+            products={wishlistItems}
+            loading={loading}
+            skeletonCount={4}
+            onWishlistChange={handleWishlistChange}
+          />
+        ) : (
+          <EmptyState icon={Heart} title="Your wishlist is empty" message="Save your favourite pieces while browsing to review them anytime.">
+            <Link to="/store" className="px-6 py-2.5 rounded-xl bg-[#991b1b] text-white font-bold text-xs hover:bg-[#7f1d1d]">
+              Explore Catalog
+            </Link>
+          </EmptyState>
+        )}
+      </main>
+
+      <Footer />
     </div>
   );
 }
-/*
- <main className="flexgrow container mx-auto px-4 py-6 mb-20 md:mb-10 mten">
-
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <button className="p-2 md:hidden hover:bg-gray-100 rounded-full">
-              <ArrowLeft size={20} />
-            </button>
-            <h1 className="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">
-              Liked Products 
-              <span className="text-sm font-normal text-gray-500 bg-gray-200 px-2 py-0.5 rounded-full">
-                {likedProducts.length}
-              </span>
-            </h1>
-          </div>
-          
-          {likedProducts.length > 0 && (
-            <button className="text-sm font-medium text-red-600 hover:text-red-700">
-              Clear All
-            </button>
-          )}
-        </div>
-
-        {likedProducts.length > 0 ? (
-  
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-6">
-            {likedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
-
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-              <Heart size={40} className="text-gray-300" />
-            </div>
-            <h2 className="text-xl font-semibold text-gray-900">Your wishlist is empty</h2>
-            <p className="text-gray-500 mt-2 mb-6 max-w-xs">
-              Save items you love here to find them easily later and keep track of price drops.
-            </p>
-            <button className="flex items-center gap-2 bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-colors">
-              <ShoppingBag size={20} />
-              Start Shopping
-            </button>
-          </div>
-        )}
-      </main>
- */

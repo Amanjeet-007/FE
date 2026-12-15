@@ -1,24 +1,128 @@
+import { useState } from "react";
+import { MapPin, Store, Clock, Phone, ChevronRight, CheckCircle2 } from "lucide-react";
+
+const CONNECTED_SHOPS = [
+  {
+    id: "cp-flagship",
+    name: "Apex Atelier & Drops",
+    area: "Connaught Place, Central Delhi",
+    status: "Open • 2h Dispatch",
+    phone: "+91 11 4982 7100",
+    embedUrl:
+      "https://www.openstreetmap.org/export/embed.html?bbox=77.2140%2C28.6280%2C77.2250%2C28.6360&amp;layer=mapnik&amp;marker=28.6315%2C77.2195",
+  },
+  {
+    id: "south-ex",
+    name: "Aura Silk & Couture Hub",
+    area: "South Extension II, New Delhi",
+    status: "Open • Verified Merchant",
+    phone: "+91 11 4123 8899",
+    embedUrl:
+      "https://www.openstreetmap.org/export/embed.html?bbox=77.2150%2C28.5680%2C77.2300%2C28.5780&amp;layer=mapnik&amp;marker=28.5720%2C77.2220",
+  },
+  {
+    id: "khan-market",
+    name: "Heritage Timepieces & Craft",
+    area: "Khan Market, New Delhi",
+    status: "Open • Express Pickup",
+    phone: "+91 11 4321 0055",
+    embedUrl:
+      "https://www.openstreetmap.org/export/embed.html?bbox=77.2200%2C28.5950%2C77.2350%2C28.6050&amp;layer=mapnik&amp;marker=28.6000%2C77.2280",
+  },
+  {
+    id: "nehru-place",
+    name: "Metro Audio & Tech Lab",
+    area: "Nehru Place Plaza, New Delhi",
+    status: "Open • Same-Day Dispatch",
+    phone: "+91 11 2644 9900",
+    embedUrl:
+      "https://www.openstreetmap.org/export/embed.html?bbox=77.2450%2C28.5450%2C77.2600%2C28.5580&amp;layer=mapnik&amp;marker=28.5500%2C77.2510",
+  },
+];
+
 export default function StoreMap() {
+  const [selectedShop, setSelectedShop] = useState(CONNECTED_SHOPS[0]);
+
   return (
-    <div className="w-[90%] m-auto md:w-1/3 h-[40vh] md:h-full relative rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white">
-      <iframe
-        className="absolute inset-0 w-full h-full grayscale opacity-50"
-        src="https://maps.google.com/maps?q=flagship%20stores&t=&z=13&ie=UTF8&iwloc=&output=embed"
-        style={{ border: "0" }}
-        allowFullScreen=""
-        loading="lazy"
-        title="Store Locations"
-      ></iframe>
-      <div className="absolute inset-0 bg-blue-900/80 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-6 text-center">
-        <div className="w-16 h-16 bg-blue-500/30 rounded-full flex items-center justify-center mb-4 animate-pulse">
-          <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+    <div className="w-full md:w-1/3 h-full flex flex-col gap-3">
+      {/* =========================================================================
+          TOP DIV: Stores Connected in Your Area (User Requested Architecture)
+         ========================================================================= */}
+      <div className="bg-white dark:bg-[#131b2e] p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between shrink-0">
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Store size={12} className="text-[#991b1b]" /> Local Merchants
+            </span>
+            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              Live Network
+            </span>
+          </div>
+
+          <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-baseline gap-2">
+            <span>18+ Connected Stores</span>
+            <span className="text-xs font-semibold text-slate-400">in Delhi NCR</span>
+          </h3>
+
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            Verified local ateliers & brand partners ready for doorstep dispatch.
+          </p>
         </div>
-        <h3 className="text-2xl font-bold mb-1">Explore Nearby</h3>
-        <p className="text-blue-200 text-sm font-light">Find local flagship stores near your location</p>
-        <button className="mt-4 px-4 py-2 bg-white text-blue-600 rounded-lg shadow">Find Stores</button>
+
+        {/* Shop Pills / Selector */}
+        <div className="mt-3.5 space-y-1.5">
+          {CONNECTED_SHOPS.map((shop) => {
+            const isSelected = selectedShop.id === shop.id;
+            return (
+              <button
+                key={shop.id}
+                onClick={() => setSelectedShop(shop)}
+                className={`w-full p-2 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
+                  isSelected
+                    ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold border-l-3 border-[#991b1b]"
+                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                }`}
+              >
+                <div className="truncate pr-2">
+                  <span className="block truncate">{shop.name}</span>
+                  <span className="block text-[10px] text-slate-400 font-normal truncate">
+                    {shop.area}
+                  </span>
+                </div>
+                <span className="text-[10px] text-slate-400 font-semibold shrink-0">
+                  {shop.status.split("•")[1] || "Active"}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* =========================================================================
+          BOTTOM DIV: Live Map Display
+         ========================================================================= */}
+      <div className="relative grow rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-sm bg-slate-900 min-h-[180px]">
+        <iframe
+          className="w-full h-full opacity-90 transition-opacity duration-300"
+          src={selectedShop.embedUrl}
+          style={{ border: 0 }}
+          title={selectedShop.name}
+          loading="lazy"
+        />
+
+        {/* Bottom Floating Bar */}
+        <div className="absolute bottom-3 inset-x-3 bg-slate-900/90 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/10 text-white flex items-center justify-between shadow-xl">
+          <div className="truncate pr-2">
+            <p className="text-xs font-bold truncate text-white">{selectedShop.name}</p>
+            <p className="text-[10px] text-slate-400 truncate">{selectedShop.area}</p>
+          </div>
+          <a
+            href={`tel:${selectedShop.phone}`}
+            className="text-[11px] font-bold text-amber-400 hover:underline shrink-0 flex items-center gap-1"
+          >
+            <Phone size={11} /> Call
+          </a>
+        </div>
       </div>
     </div>
   );

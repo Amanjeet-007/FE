@@ -1,53 +1,109 @@
-import { useCallback } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { useDispatch } from "react-redux";
-import { logout  } from "../redux/features/auth.js";
-import { clearUser } from "../redux/features/user.js";
+import { logout } from "../redux/features/auth.js";
+import { clearUser, setUser } from "../redux/features/user.js";
 
-const expiryDuration = 1 * 60 * 60 * 1000;
+const expiryDuration = 7 * 24 * 60 * 60 * 1000; // 7 days session
 
-// user details
+// Global in-memory cache to guarantee STABLE reference across renders
+let cachedSessionRaw = null;
+let cachedUserData = null;
+let cachedToken = null;
 
 export default function useSession() {
-    const dispatch = useDispatch(); // Hook ko yahan top par rakhein
+  const dispatch = useDispatch();
 
-    const saveSession = useCallback((data) => {
-        if (!data) return null;
+  const saveSession = useCallback(
+    (userData, token = null) => {
+      if (!userData) return null;
 
-        const sessionData = {
-            user: data,
-            expiryTime: Date.now() + expiryDuration
-        };
+      const finalToken = token || userData.token || cachedToken;
+      const sessionData = {
+        user: userData,
+        token: finalToken,
+        expiryTime: Date.now() + expiryDuration,
+      };
 
-        localStorage.setItem('session', JSON.stringify(sessionData));
-    }, []);
+      const raw = JSON.stringify(sessionData);
+      localStorage.setItem("session", raw);
 
-    const getSession = useCallback(() => {
-        const sessionStr = localStorage.getItem('session');
-        
-        if (!sessionStr) { 
-            dispatch(logout());
-            dispatch(clearUser());
-            return null;
-        }
+      // Update cache
+      cachedSessionRaw = raw;
+      cachedUserData = userData;
+      cachedToken = finalToken;
 
-        const data = JSON.parse(sessionStr);
-        const now = Date.now();
+      dispatch(setUser(userData));
+    },
+    [dispatch]
+  );
 
-        if (now >= data.expiryTime) {
-            localStorage.removeItem('session');
-            dispatch(logout());
-            dispatch(clearUser());
-            return null;
-        }
-        
-        return data.user
-    }, [dispatch]); // dispatch ko dependency mein dalein
+  const getSession = useCallback(() => {
+    const sessionStr = localStorage.getItem("session");
 
-    const removeSession = useCallback(() => {
-        localStorage.removeItem('session');
+    if (!sessionStr) {
+      if (cachedUserData !== null) {
+        cachedUserData = null;
+        cachedSessionRaw = null;
+        cachedToken = null;
         dispatch(logout());
         dispatch(clearUser());
-    }, [dispatch]);
+      }
+      return null;
+    }
 
-    return { saveSession, getSession, removeSession};
+    // Return stable cached object if raw string hasn't changed
+    if (sessionStr === cachedSessionRaw && cachedUserData) {
+      return cachedUserData;
+    }
+
+    try {
+      const data = JSON.parse(sessionStr);
+      const now = Date.now();
+
+      if (now >= data.expiryTime) {
+        localStorage.removeItem("session");
+        cachedUserData = null;
+        cachedSessionRaw = null;
+        cachedToken = null;
+        dispatch(logout());
+        dispatch(clearUser());
+        return null;
+      }
+
+      cachedSessionRaw = sessionStr;
+      cachedUserData = data.user;
+      cachedToken = data.token;
+      return cachedUserData;
+    } catch (e) {
+      localStorage.removeItem("session");
+      cachedUserData = null;
+      cachedSessionRaw = null;
+      cachedToken = null;
+      return null;
+    }
+  }, [dispatch]);
+
+  const getToken = useCallback(() => {
+    if (cachedToken) return cachedToken;
+    try {
+      const sessionStr = localStorage.getItem("session");
+      if (!sessionStr) return null;
+      const data = JSON.parse(sessionStr);
+      cachedToken = data.token || data.user?.token || null;
+      return cachedToken;
+    } catch (e) {
+      return null;
+    }
+  }, []);
+
+  const removeSession = useCallback(() => {
+    localStorage.removeItem("session");
+    cachedUserData = null;
+    cachedSessionRaw = null;
+    cachedToken = null;
+    dispatch(logout());
+    dispatch(clearUser());
+  }, [dispatch]);
+
+  return { saveSession, getSession, getToken, removeSession };
 }

@@ -1,190 +1,249 @@
 import { useState, useEffect } from "react";
-import { allProducts } from "../Api/shop"; // Api
-
-//Sub components
+import { allProducts } from "../Api/shop";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import SaleGrid from "../components/SalesGrid";
 import StoreMap from "../components/StoreMap";
-import ProductCard from "../components/product/ProductCard";
+import ProductGrid from "../components/product/ProductGrid";
+import EmptyState from "../components/ui/EmptyState";
+import Countdown from "../components/Countdown";
 import AdsSlider from "../components/AdsSlider";
+import useSession from "../hooks/useSession";
+import { Link } from "react-router-dom";
+import {
+  Flame,
+  Truck,
+  RotateCcw,
+  ShieldCheck,
+  Headphones,
+  ArrowRight,
+  Clock,
+  PackageSearch,
+} from "lucide-react";
 
 const CATEGORIES = [
-  {
-    name: "Men",
-    path: "/mens",
-    img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=2071",
-  },
-  {
-    name: "Women",
-    path: "/womens",
-    img: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?q=80&w=2070",
-  },
-  {
-    name: "Kids",
-    path: "/kids",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCF1iij5gJ5ZxFmQFNJ3Qjpw8v4unL61imt_Aw-kI-phLzQ-Ff_JayCoFFo1g287ephUF-WOMcFCWBR8C-2EhzPkREBvhPpoqVUKBS8HX5IyRtBrTxrQDQrlS3TQZfvGD1eek1zGIPZmWONqn44ufmDYsdhEu84IjsWP7xOfC-ggiRAa17Ya0bYkNMIs_Km_iqSED0O_-vvJOaH5LkBFzkHhmiYmTOnX16LfOnf_fro2RKv6EheOy0KaSCm2ibx_0l-um0bXOtJLCw",
-  },
-  {
-    name: "Tech",
-    path: "/tech",
-    img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070",
-  },
-  {
-    name: "Watches",
-    path: "/watches",
-    img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=2038",
-  },
-  {
-    name: "Grocery",
-    path: "/grocery",
-    img: "https://img-cdn.misfitsmarket.com/melodious-taiyaki-9pkr2z/aH6BNUMqNJQqILDE_20240730_Assortment_4_Fill.jpg",
-  },
-  {
-    name: "Cake",
-    path: "/cake",
-    img: "https://whipped.in/cdn/shop/files/WhatsAppImage2023-12-12at11.29.28PM_1080x.jpg?v=1748459537",
-  },
+  { name: "All" },
+  { name: "Men" },
+  { name: "Women" },
+  { name: "Tech" },
+  { name: "Watches" },
+  { name: "Home" },
+  { name: "Grocery" },
+  { name: "Cake" },
 ];
 
 export default function Home() {
   const [products, setProducts] = useState([]);
-  const [seeAll, setSeeAll] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [loading, setLoading] = useState(true);
+
+  const { getSession } = useSession();
+  const user = getSession();
+  const isSeller = user?.role === "seller";
 
   useEffect(() => {
     let isMounted = true;
-    async function fetchProducts() {
-      try {
-        const data = await allProducts();
-        if (isMounted) setProducts(data || []);
-      } catch (error) {
-        console.error("Failed to fetch products:", error);
-      }
-    }
-    fetchProducts();
+    setLoading(true);
+    const params = { limit: 12 };
+    if (selectedCategory !== "All") params.category = selectedCategory;
+
+    allProducts(params).then((data) => {
+      if (!isMounted) return;
+      setProducts(data);
+      setLoading(false);
+    });
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [selectedCategory]);
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-700 min-h-screen font-sans dark:text-white">
+    <div className="bg-slate-50 dark:bg-[#0b0f19] min-h-screen font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
-      {/* Hero & Ads Section */}
-      <section className="max-w-360 mx-auto px-0 md:px-10 py-4 overflow-hidden ">
-        <div className="flex flex-col md:flex-row gap-6 h-auto md:h-[65vh]">
-          {/* Left: On Sale Grid */}
-          <div className="w-[90%] m-auto h-full md:w-1/3 flex flex-col">
-            <h2 className="text-2xl font-black dark:text-white text-blue-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-1 bg-blue-600 rounded-full"></span> On Sale
-            </h2>
+      {/* Solid Refined Announcement Ribbon (No Messy Gradient) */}
+      <div className="bg-[#991b1b] text-white py-2 px-4 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
+            <span className="uppercase tracking-wider font-bold">
+              Limited Edition Curations & Flash Pricing
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-rose-100 flex items-center gap-1">
+              <Clock size={13} /> Time Remaining:
+            </span>
+            <Countdown />
+            <Link to="/store" className="text-amber-300 hover:text-white underline text-[11px] font-bold">
+              Shop Now &rarr;
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero 3-Column Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex flex-col md:flex-row gap-5 h-auto md:h-[60vh]">
+          {/* Left: On Sale Drops */}
+          <div className="w-full md:w-1/3 flex flex-col">
+            <div className="flex items-center justify-between mb-2.5">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Flame className="text-[#991b1b]" size={18} />
+                Curated Drops
+              </h2>
+              <Link to="/store" className="text-xs font-semibold text-[#b45309] hover:underline">
+                View all &rarr;
+              </Link>
+            </div>
             <SaleGrid />
           </div>
 
-          {/* Middle: Main Ads Banner */}
-          <div className="w-[90%] m-auto md:w-1/3 relative h-[50vh] md:h-full rounded-[2.5rem] overflow-hidden shadow-2xl group">
+          {/* Middle: Ads Slider Banner */}
+          <div className="w-full md:w-1/3 relative h-[45vh] md:h-full rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 dark:border-white/10">
             <AdsSlider />
           </div>
 
-          {/* Right: Map/Explore Section */}
+          {/* Right: Divided Top (Connected Stores) & Bottom (Live Map) */}
           <StoreMap />
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="py-16 bg-blue-900/5 relative flex">
-        <div
-          className="w-full flex mx-auto px-4 md:px-10 flex-col transition-all duration-300 overflow-hidden"
-          style={
-            seeAll
-              ? { height: "450px", overflowY: "scroll" }
-              : { height: "350px" }
-          }
-        >
-          <div className="flex justify-between items-end mb-10">
-            <div className="w-full absolute top-5 bg-[#ecf0f6] dark:bg-transparent z-40">
-              <h2 className="md:text-3xl text-2xl font-black text-blue-900 dark:text-white">
-                Shop By Category
+      {/* Category Filter Chips */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat.name;
+            return (
+              <button
+                key={cat.name}
+                onClick={() => setSelectedCategory(cat.name)}
+                className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  isSelected
+                    ? "bg-[#991b1b] text-white shadow-sm"
+                    : "bg-white dark:bg-[#131b2e] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-400"
+                }`}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Product Catalog Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              {selectedCategory === "All" ? "Featured Catalog" : `${selectedCategory} Collection`}
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Verified local craft, genuine luxury, and direct atelier pieces.
+            </p>
+          </div>
+
+          <Link
+            to="/store"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition-all"
+          >
+            Explore All <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        {loading || products.length > 0 ? (
+          <ProductGrid products={loading ? [] : products} loading={loading} />
+        ) : (
+          <EmptyState icon={PackageSearch} title="No products found in this category" message="Check back soon for new seasonal drops." />
+        )}
+      </section>
+
+      {/* SELLER ONBOARDING BANNER: HIDE IF USER IS ALREADY A SELLER */}
+      {!isSeller && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="rounded-3xl bg-[#0f172a] border border-slate-800 p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-500/20">
+                Merchant Program
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black mt-3 leading-snug">
+                Own a brand or boutique? Partner with NEO.
               </h2>
-              <p className="text-blue-600/60 font-medium dark:text-white">
-                Curated collections just for you
+              <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                Reach discerning shoppers across India. 0% platform commission for the first 30 days, integrated doorstep pickups, and transparent analytics.
+              </p>
+            </div>
+
+            <div className="shrink-0 flex items-center gap-3">
+              <Link
+                to="/request"
+                className="px-6 py-3.5 rounded-2xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-bold text-xs shadow-md transition-all inline-flex items-center gap-2"
+              >
+                Apply as a Merchant <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Trust & Guarantee Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-200/80 dark:border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-[#131b2e] border border-slate-200/60 dark:border-white/5">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#991b1b] flex items-center justify-center shrink-0">
+              <Truck size={20} />
+            </div>
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                Pan-India Free Shipping
+              </h4>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                On all eligible orders over ₹499
               </p>
             </div>
           </div>
 
-          <div className="cat flex md:gap-14 gap-1 md:overflow-x-auto flex-wrap pb-6 no-scrollbar w-full justify-around mt-9 md:mt-16 ">
-            {CATEGORIES.map((el) => (
-              <div
-                key={el.name}
-                className="flex flex-col items-center m-2 cursor-pointer group"
-              >
-                <div className="relative md:w-28 md:h-28 w-15 h-15 mb-4">
-                  <div className="absolute inset-0 bg-blue-600 rounded-full scale-0 group-hover:scale-110 transition-transform duration-300 opacity-20"></div>
-                  <div
-                    style={{ backgroundImage: `url(${el.img})` }}
-                    className="w-full h-full rounded-full bg-cover bg-center border-4 border-white shadow-xl group-hover:border-blue-500 transition-all duration-300"
-                  ></div>
-                </div>
-                <p className="font-bold text-blue-900 group-hover:text-blue-600 transition-colors">
-                  {el.name}
-                </p>
-              </div>
-            ))}
+          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-[#131b2e] border border-slate-200/60 dark:border-white/5">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#b45309] flex items-center justify-center shrink-0">
+              <RotateCcw size={20} />
+            </div>
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                7-Day Easy Return
+              </h4>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                No-questions-asked doorstep pickup
+              </p>
+            </div>
           </div>
-          
-          <button
-            className="text-blue-600 bg-blue-900/5 -ml-4 w-full p-2 md:bg-transparent font-bold hover:underline underline-offset-8 bottom-0 md:relative md:bottom-0 md:left-0 absolute z-50"
-            onClick={() => setSeeAll((prev) => !prev)}
-          >
-            View All Categories
-            <br />
-            <span
-              className="md:hidden w-full flex items-center justify-center transition-transform duration-300"
-              style={
-                seeAll
-                  ? { transform: "rotate(180deg)" }
-                  : { transform: "rotate(0deg)" }
-              }
-            >
-              <svg
-                width={30}
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="rgb(21, 93, 252)"
-              >
-                <path d="M12 15.6315L20.9679 10.8838L20.0321 9.11619L12 13.3685L3.9679 9.11619L3.03212 10.8838L12 15.6315Z"></path>
-              </svg>
-            </span>
-          </button>
-        </div>
 
-      </section>
-
-      {/* Trending Section */}
-      <section className="max-w-360 mx-auto px-4 md:px-10 py-12 md:py-20">
-        <div className="flex items-center justify-between gap-4 mb-8 md:mb-12">
-          <div className="flex items-center gap-4 grow">
-            <h2 className="text-2xl md:text-3xl font-black text-blue-900 whitespace-nowrap">
-              Trending Now
-            </h2>
-            <div className="h-0.5 w-full bg-blue-100 hidden sm:block"></div>
+          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-[#131b2e] border border-slate-200/60 dark:border-white/5">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-emerald-600 flex items-center justify-center shrink-0">
+              <ShieldCheck size={20} />
+            </div>
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                100% Genuine Certified
+              </h4>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                Directly from verified merchants
+              </p>
+            </div>
           </div>
-          <span className="text-xs font-bold text-blue-400 md:hidden animate-pulse">
-            Swipe →
-          </span>
-        </div>
 
-        <div className="relative">
-          <div className="flex md:grid md:grid-cols-4 gap-6 md:gap-8 overflow-x-auto md:overflow-visible pb-8 snap-x snap-mandatory no-scrollbar">
-            {products.map((product, i) => (
-              <div
-                key={product.id || i}
-                className="max-w-70 sm:min-w-[320px] md:min-w-full snap-center transform transition-all duration-300 hover:md:-translate-y-2"
-              >
-                <ProductCard product={product} />
-              </div>
-            ))}
+          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-[#131b2e] border border-slate-200/60 dark:border-white/5">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-sky-600 flex items-center justify-center shrink-0">
+              <Headphones size={20} />
+            </div>
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                Dedicated Support
+              </h4>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                Prompt WhatsApp resolution
+              </p>
+            </div>
           </div>
         </div>
       </section>
