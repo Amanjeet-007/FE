@@ -6,6 +6,7 @@ import { getMyProduct, createProduct, editProduct, deleteProduct } from "../Api/
 import { getSellerAnalytics, getSellerOrders, getShopLocation } from "../Api/seller";
 import ShopLocationEditor from "../components/map/ShopLocationEditor";
 import StoreSettings from "../components/store/StoreSettings";
+import StoreLinkCard from "../components/store/StoreLinkCard";
 import { updateOrderStatus } from "../Api/order";
 import useSession from "../hooks/useSession";
 import { useNavigate, Link } from "react-router-dom";
@@ -306,6 +307,8 @@ export default function Deskboard() {
             </button>
           </div>
         </div>
+
+        {!isDemo && <StoreLinkCard onManage={() => setActiveTab("storepage")} />}
 
         {/* Tab Controls */}
         <div className="flex border-b border-slate-200 dark:border-white/10 mb-8 gap-4 sm:gap-8 overflow-x-auto pb-1">

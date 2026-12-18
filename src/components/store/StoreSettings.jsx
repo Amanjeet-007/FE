@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Store, Copy, ExternalLink, ImagePlus, Trash2, Loader2, Save, MessageCircle } from "lucide-react";
+import { Store, Copy, ExternalLink, Eye, ImagePlus, Trash2, Loader2, Save, MessageCircle, Crown } from "lucide-react";
 import { getMyStore, updateMyStore, uploadStoreLogo, removeStoreLogo } from "../../Api/store";
 import { toast } from "../ui/toast";
+import StorePreview from "./StorePreview";
+import { STORE_UPDATED } from "./StoreLinkCard";
 
 const MAX_LOGO = 3 * 1000 * 1000;
 const SLUG_OK = /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/;
@@ -14,6 +16,7 @@ export default function StoreSettings() {
   const [saving, setSaving] = useState(false);
   const [logoBusy, setLogoBusy] = useState(false);
   const [error, setError] = useState("");
+  const [preview, setPreview] = useState(false);
   const fileRef = useRef(null);
 
   useEffect(() => {
@@ -32,7 +35,8 @@ export default function StoreSettings() {
   const slugOk = SLUG_OK.test(draft.slug) && !draft.slug.includes("--");
   const dirty =
     draft.slug !== saved.slug || draft.tagline !== saved.tagline ||
-    draft.storeEnabled !== saved.storeEnabled || draft.showWhatsapp !== saved.showWhatsapp;
+    draft.storeEnabled !== saved.storeEnabled || draft.showWhatsapp !== saved.showWhatsapp ||
+    draft.whatsappOrders !== saved.whatsappOrders;
 
   const set = (patch) => { setError(""); setDraft((d) => ({ ...d, ...patch })); };
 
@@ -42,9 +46,11 @@ export default function StoreSettings() {
     try {
       const next = await updateMyStore({
         slug: draft.slug, tagline: draft.tagline, storeEnabled: draft.storeEnabled, showWhatsapp: draft.showWhatsapp,
+        ...(saved.plan.active && { whatsappOrders: draft.whatsappOrders }),
       });
       setSaved(next);
       setDraft(next);
+      window.dispatchEvent(new Event(STORE_UPDATED));
       toast.success("Store settings saved");
     } catch (e) {
       setError(e?.message || "Could not save");
@@ -114,6 +120,9 @@ export default function StoreSettings() {
           <button onClick={copy} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold cursor-pointer">
             <Copy size={13} /> Copy link
           </button>
+          <button onClick={() => setPreview(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold cursor-pointer">
+            <Eye size={13} /> Preview
+          </button>
           <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold">
             <ExternalLink size={13} /> Open store
           </a>
@@ -161,9 +170,9 @@ export default function StoreSettings() {
         <label className="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" checked={draft.showWhatsapp} onChange={(e) => set({ showWhatsapp: e.target.checked })} className="mt-1 w-4 h-4 accent-emerald-600" />
           <span className="text-xs">
-            <span className="font-bold flex items-center gap-1.5"><MessageCircle size={14} className="text-emerald-600" /> Show a “Chat on WhatsApp” button</span>
+            <span className="font-bold flex items-center gap-1.5"><MessageCircle size={14} className="text-emerald-600" /> Show a “Chat on WhatsApp” button <span className="font-normal text-slate-400">(off by default)</span></span>
             <span className="text-slate-500 dark:text-slate-400">
-              Uses your WhatsApp number{saved.whatsapp ? ` (${saved.whatsapp})` : ""}. Orders still go through NEO; WhatsApp is only for questions.
+              Uses your WhatsApp number{saved.whatsapp ? ` (${saved.whatsapp})` : ""}, so customers can ask you questions. Orders still go through NEO.
               {!saved.whatsappValid && <span className="text-rose-500"> This number does not look valid, so the button will stay hidden.</span>}
             </span>
           </span>
@@ -177,7 +186,40 @@ export default function StoreSettings() {
         </label>
       </div>
 
+      <div className={`rounded-2xl border p-4 space-y-2 ${saved.plan.active ? "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-950/20" : "border-slate-200 dark:border-white/10"}`}>
+        <p className="text-xs font-black flex items-center gap-1.5">
+          <Crown size={14} className="text-amber-500" /> Orders on WhatsApp
+          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${saved.plan.active ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700"}`}>
+            {saved.plan.active ? "Paid plan active" : "Paid plan"}
+          </span>
+        </p>
+        <label className={`flex items-start gap-3 ${saved.plan.active ? "cursor-pointer" : "opacity-60"}`}>
+          <input
+            type="checkbox"
+            checked={Boolean(draft.whatsappOrders)}
+            disabled={!saved.plan.active}
+            onChange={(e) => set({ whatsappOrders: e.target.checked })}
+            className="mt-1 w-4 h-4 accent-emerald-600"
+          />
+          <span className="text-xs text-slate-600 dark:text-slate-300">
+            Get a WhatsApp message on {saved.whatsapp || "your WhatsApp number"} the moment a customer places an order.
+            Full delivery details stay in Seller Studio.
+          </span>
+        </label>
+        {saved.plan.active ? (
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Active until {new Date(saved.plan.expiresAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.
+            {!saved.whatsappOrdersAvailable && " WhatsApp sending is not set up on the server yet, so no messages will go out until it is."}
+          </p>
+        ) : (
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Available on the monthly paid plan. Contact NEO support to upgrade. Free stores still get every order in Seller Studio.
+          </p>
+        )}
+      </div>
+
       {error && <p className="text-xs text-rose-500" role="alert">{error}</p>}
+      {preview && <StorePreview url={link} onClose={() => setPreview(false)} />}
 
       <button onClick={save} disabled={!dirty || !slugOk || saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
         {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Save changes
