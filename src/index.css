@@ -116,3 +116,23 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Mobile-first basics ---------- */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], select, label, summary { touch-action: manipulation; }
+
+/* iOS zooms the page when a field under 16px gets focus. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+  /* Footer links: finger-sized rows instead of 16px text lines. */
+  footer ul a { display: inline-block; padding-block: 0.5rem; }
+}
+
+/* Room for the iPhone home bar under fixed bottom bars. */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.bottom-bar-offset { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+
+/* Horizontal strips (tabs, chips): swipe without a scrollbar. */
+.swipe-x { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.swipe-x::-webkit-scrollbar { display: none; }
+.swipe-x > * { scroll-snap-align: start; flex-shrink: 0; }

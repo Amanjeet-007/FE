@@ -43,7 +43,7 @@ export default function Searched() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <Link to="/store" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0ea5e9] hover:underline mb-2">
+            <Link to="/store" className="inline-flex items-center gap-1.5 min-h-10 text-xs font-bold text-[#0ea5e9] hover:underline">
               <ArrowLeft size={14} /> Back to Store
             </Link>
             <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2">

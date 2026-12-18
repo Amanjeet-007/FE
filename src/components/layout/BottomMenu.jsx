@@ -1,6 +1,6 @@
-import { useState } from "react";
+
 import { NavLink } from "react-router-dom";
-import { Home, Store, Heart, User, Search, Package } from "lucide-react";
+import { Home, Store, Heart, User, Package } from "lucide-react";
 
 export default function BottomMenu() {
   const options = [
@@ -12,8 +12,8 @@ export default function BottomMenu() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-16 md:hidden bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-4 z-40 shadow-[0_-10px_25px_rgba(0,0,0,0.06)]">
-      <ul className="flex items-center justify-between h-full max-w-md mx-auto">
+    <div className="fixed bottom-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-bottom))] pb-safe md:hidden bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-2 z-40 shadow-[0_-10px_25px_rgba(0,0,0,0.06)]">
+      <ul className="flex items-stretch justify-between h-16 max-w-md mx-auto">
         {options.map((item, idx) => {
           const Icon = item.icon;
           return (
@@ -21,7 +21,7 @@ export default function BottomMenu() {
               key={idx}
               to={item.path}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center transition-all duration-200 w-14 py-1 ${
+                `relative flex flex-col items-center justify-center transition-all duration-200 flex-1 min-h-12 py-1 ${
                   isActive
                     ? "text-[#dc143c]"
                     : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"

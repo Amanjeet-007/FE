@@ -34,7 +34,7 @@ export default function StoreLinkCard({ onManage }) {
     }
   };
 
-  const btn = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer";
+  const btn = "inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-xl text-xs font-bold cursor-pointer";
 
   return (
     <section className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131b2e] p-4 flex flex-col lg:flex-row lg:items-center gap-3" aria-label="Your store link">

@@ -100,7 +100,7 @@ export default function Wishlist() {
 
             <Link
               to="/store"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b]"
+              className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b]"
             >
               <ArrowLeft size={14} /> Back to Catalog
             </Link>

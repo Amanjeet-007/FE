@@ -111,7 +111,7 @@ export default function SearchBar({ className = "" }) {
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear search"
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white"
           >
             <X size={14} />
           </button>

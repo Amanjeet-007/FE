@@ -111,7 +111,7 @@ function ProductCard({ product, onWishlistChange = null, showDistance = false })
           disabled={savingWishlist}
           aria-pressed={inWishlist}
           aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-          className={`absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md shadow-sm cursor-pointer ${
+          className={`absolute top-2.5 right-2.5 w-10 h-10 flex items-center justify-center rounded-xl backdrop-blur-md shadow-sm cursor-pointer ${
             inWishlist
               ? "bg-[#991b1b] text-white"
               : "bg-white/90 dark:bg-[#0b0f19]/80 text-slate-700 dark:text-slate-200 hover:text-[#991b1b]"
@@ -169,7 +169,7 @@ function ProductCard({ product, onWishlistChange = null, showDistance = false })
             onClick={handleAddToCart}
             disabled={loadingCart || soldOut}
             aria-label={`Add ${product.name} to bag`}
-            className={`p-2.5 rounded-xl flex items-center justify-center cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${
               cartSuccess
                 ? "bg-emerald-600 text-white"
                 : "bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-[#991b1b] dark:hover:bg-[#991b1b] dark:hover:text-white"

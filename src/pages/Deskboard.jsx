@@ -311,7 +311,7 @@ export default function Deskboard() {
         {!isDemo && <StoreLinkCard onManage={() => setActiveTab("storepage")} />}
 
         {/* Tab Controls */}
-        <div className="flex border-b border-slate-200 dark:border-white/10 mb-8 gap-4 sm:gap-8 overflow-x-auto pb-1">
+        <div className="flex border-b border-slate-200 dark:border-white/10 mb-6 sm:mb-8 gap-5 sm:gap-8 swipe-x -mx-4 px-4 sm:mx-0 sm:px-0">
           {[
             { id: "overview", label: "Studio Overview", icon: TrendingUp },
             { id: "products", label: `My Products (${products.length})`, icon: Package },
@@ -325,7 +325,7 @@ export default function Deskboard() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 pb-3 font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap border-b-2 ${
+                className={`flex items-center gap-2 min-h-11 pb-1 font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap border-b-2 ${
                   isSelected
                     ? "border-[#991b1b] text-[#991b1b]"
                     : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white"

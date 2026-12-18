@@ -20,8 +20,6 @@ import {
   ShoppingCart,
   Zap,
   Truck,
-  RotateCcw,
-  ShieldCheck,
   Check,
   MapPin,
   MessageSquare,
@@ -411,14 +409,16 @@ export default function ProductDetails() {
                 <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
+                    aria-label="Decrease quantity"
+                    className="w-11 h-10 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
                   >
                     -
                   </button>
-                  <span className="px-3 py-1.5 text-xs font-bold">{quantity}</span>
+                  <span className="min-w-8 text-center text-sm font-bold" aria-live="polite">{quantity}</span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
+                    aria-label="Increase quantity"
+                    className="w-11 h-10 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
                   >
                     {"+"}
                   </button>
@@ -431,7 +431,7 @@ export default function ProductDetails() {
 
             {/* Action Buttons (Solid Clean Colors - No Messy Gradients) */}
             <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-white/5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="hidden md:grid grid-cols-2 gap-3">
                 <button
                   onClick={() => handleAddToCart(false)}
                   disabled={addingToCart}
@@ -635,6 +635,28 @@ export default function ProductDetails() {
           </section>
         )}
       </main>
+
+      {/* Phone: the main actions stay reachable above the bottom menu while scrolling */}
+      <div className="md:hidden fixed inset-x-0 bottom-bar-offset z-30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-3 py-2 flex items-center gap-2">
+        <div className="min-w-0 pr-1">
+          <p className="text-base font-black leading-tight">₹{product.price * quantity}</p>
+          {quantity > 1 && <p className="text-[10px] text-slate-500">{quantity} items</p>}
+        </div>
+        <button
+          onClick={() => handleAddToCart(false)}
+          disabled={addingToCart}
+          className="grow min-h-11 rounded-xl font-bold text-xs text-white bg-slate-900 dark:bg-white dark:text-slate-900 flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+        >
+          {cartSuccess ? <><Check size={15} /> Added</> : <><ShoppingCart size={15} /> Add to Cart</>}
+        </button>
+        <button
+          onClick={() => handleAddToCart(true)}
+          className="grow min-h-11 rounded-xl font-bold text-xs text-white bg-[#991b1b] flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <Zap size={15} /> Buy Now
+        </button>
+      </div>
+      <div className="h-16 md:hidden" aria-hidden="true" />
 
       <Footer />
     </div>

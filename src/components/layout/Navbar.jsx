@@ -57,7 +57,7 @@ export default function Navbar() {
     <>
 
       {/* 2. Top Utility Announcement Strip (Solid Clean Color, No Linear Gradient) */}
-      <div className="bg-[#0f172a] text-slate-300 text-[11px] font-semibold py-1 px-4 border-b border-slate-800">
+      <div className="hidden sm:block bg-[#0f172a] text-slate-300 text-[11px] font-semibold py-1 px-4 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-white font-bold">NEO Marketplace</span>
@@ -69,24 +69,24 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
           
-            <span className="text-slate-600">•</span>
+            {import.meta.env.DEV && <span className="text-slate-600">•</span>}
 
-            {/* Dual API Switcher Button */}
-            <button
+            {/* Dual API Switcher Button (developer tool: not shown to shoppers in production) */}
+            {import.meta.env.DEV && <button
               onClick={() => setApiModal(true)}
               className="inline-flex items-center gap-1 text-[10px] text-slate-300 hover:text-white transition-colors cursor-pointer"
               title="Dual API Mode Switcher"
             >
               <Server size={10} />
               <span>{isLocalApi ? "Local API (5000)" : "Cloud API (Render)"}</span>
-            </button>
+            </button>}
           </div>
         </div>
       </div>
 
       {/* 3. Main Sticky Navbar */}
       <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/95 dark:bg-[#0b0f19]/95 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo (Single solid color) */}
           <div className="shrink-0">
             <Logo />
@@ -95,7 +95,7 @@ export default function Navbar() {
           <SearchBar className="hidden md:block flex-1 max-w-lg mx-4" />
 
           {/* Navigation Controls */}
-          <div className="flex items-center gap-1 sm:gap-4 ml-auto md:ml-0">
+          <div className="flex items-center gap-0.5 sm:gap-4 ml-auto md:ml-0">
             <Link
               to="/store"
               className="hidden lg:inline text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b] transition-colors"
@@ -130,7 +130,7 @@ export default function Navbar() {
             {/* Dark / Light Mode */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label="Toggle theme" className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               title="Toggle theme"
             >
               {theme === "dark" ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
@@ -139,7 +139,8 @@ export default function Navbar() {
             {/* Wishlist */}
             <Link
               to="/wishlist"
-              className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              aria-label="Saved items"
+              className="hidden sm:flex relative w-10 h-10 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
               title="Saved items"
             >
               <Heart size={19} />
@@ -158,7 +159,8 @@ export default function Navbar() {
             {/* Cart */}
             <Link
               to="/cart"
-              className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              aria-label="Shopping bag"
+              className="relative w-10 h-10 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
               title="Shopping Cart"
             >
               <ShoppingCart size={19} />
@@ -181,7 +183,7 @@ export default function Navbar() {
                   onClick={() => setUserDropdown(!userDropdown)}
                   aria-label="Account menu"
                   aria-expanded={userDropdown}
-                  className="flex items-center gap-1.5 p-1 rounded-2xl hover:ring-2 hover:ring-[#991b1b]/30 transition-all cursor-pointer"
+                  className="flex items-center gap-1 min-h-10 px-1 rounded-2xl hover:ring-2 hover:ring-[#991b1b]/30 transition-all cursor-pointer"
                 >
                   <div className="w-8 h-8 rounded-xl bg-[#991b1b] text-white font-bold text-xs flex items-center justify-center">
                     {user.name ? user.name.charAt(0).toUpperCase() : "U"}
@@ -189,6 +191,7 @@ export default function Navbar() {
                   <ChevronDown size={14} className="text-slate-500" />
                 </button>
 
+                {userDropdown && <div className="fixed inset-0 z-40 md:hidden" onClick={() => setUserDropdown(false)} aria-hidden="true" />}
                 <AnimatePresence>
                 {userDropdown && (
                   <motion.div
@@ -213,7 +216,7 @@ export default function Navbar() {
                     <Link
                       to="/profile"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="flex items-center gap-2.5 px-4 py-3 md:py-2 text-sm md:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <User size={14} /> My Profile
                     </Link>
@@ -221,7 +224,7 @@ export default function Navbar() {
                     <Link
                       to="/order"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="flex items-center gap-2.5 px-4 py-3 md:py-2 text-sm md:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <Package size={14} /> My Orders
                     </Link>
@@ -229,7 +232,7 @@ export default function Navbar() {
                     <Link
                       to="/wishlist"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="flex items-center gap-2.5 px-4 py-3 md:py-2 text-sm md:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <Heart size={14} /> Saved Wishlist
                     </Link>
@@ -255,7 +258,7 @@ export default function Navbar() {
                     <Link
                       to="/settings"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="flex items-center gap-2.5 px-4 py-3 md:py-2 text-sm md:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     >
                       <Settings size={14} /> Settings & Themes
                     </Link>
@@ -275,14 +278,14 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/auth"
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] shadow-sm transition-all"
+                className="px-4 min-h-10 inline-flex items-center rounded-xl text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] shadow-sm transition-all"
               >
                 Sign In
               </Link>
             )}
           </div>
         </div>
-        <SearchBar className="md:hidden px-4 pb-3" />
+        <SearchBar className="md:hidden px-3 pb-2.5" />
       </header>
 
       {/* Dual API Switcher Modal */}

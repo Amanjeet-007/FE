@@ -6,11 +6,11 @@ import { ShieldCheck, Truck, RotateCcw, Headphones } from "lucide-react";
 export default function Footer() {
   return (
     <>
-      <footer className="bg-slate-200 dark:bg-[#070a12] text-slate-300 w-full pt-16 pb-24 md:pb-12 border-t border-slate-800">
+      <footer className="bg-slate-200 dark:bg-[#070a12] text-slate-300 w-full pt-10 md:pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 md:gap-10 mb-8 md:mb-12">
             {/* Col 1: Brand Info */}
-            <div className="space-y-4">
+            <div className="space-y-4 col-span-2 md:col-span-1">
               <Logo size="text-2xl" />
               <p className="text-xs text-slate-400 leading-relaxed">
                 NEO Marketplace connects discerning shoppers with independent designers, verified merchants, and premium ateliers across India.
@@ -67,11 +67,13 @@ export default function Footer() {
                     Seller Studio Dashboard
                   </Link>
                 </li>
-                <li>
-                  <Link to="/settings" className="hover:text-white transition-colors">
-                    Dual API Endpoint Switcher
-                  </Link>
-                </li>
+                {import.meta.env.DEV && (
+                  <li>
+                    <Link to="/settings" className="hover:text-white transition-colors">
+                      Dual API Endpoint Switcher
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <a
                     href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20partner%20with%20NEO"
@@ -111,9 +113,9 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="pt-6 md:pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center text-center justify-between gap-4 text-xs text-slate-500">
             <p>© {new Date().getFullYear()} NEO E-Commerce & Marketplace. All rights reserved.</p>
-            <div className="flex gap-4">
+            <div className="hidden md:flex gap-4">
               <span>Dual-Mode API Ready</span>
               <span>•</span>
               <span>Cloud & Local Sync</span>

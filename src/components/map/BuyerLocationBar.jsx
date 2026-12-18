@@ -40,14 +40,14 @@ export default function BuyerLocationBar() {
         <button
           onClick={detect}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
         >
           {loading ? <Loader2 size={13} className="animate-spin" /> : <LocateFixed size={13} />}
           {location ? "Refresh" : "Use my location"}
         </button>
         <button
           onClick={openPicker}
-          className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
+          className="px-3.5 min-h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
         >
           {location ? "Change" : "Choose on map"}
         </button>
