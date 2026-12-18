@@ -5,6 +5,7 @@ import Footer from "../components/layout/Footer";
 import { getMyProduct, createProduct, editProduct, deleteProduct } from "../Api/product";
 import { getSellerAnalytics, getSellerOrders, getShopLocation } from "../Api/seller";
 import ShopLocationEditor from "../components/map/ShopLocationEditor";
+import StoreSettings from "../components/store/StoreSettings";
 import { updateOrderStatus } from "../Api/order";
 import useSession from "../hooks/useSession";
 import { useNavigate, Link } from "react-router-dom";
@@ -313,6 +314,7 @@ export default function Deskboard() {
             { id: "products", label: `My Products (${products.length})`, icon: Package },
             { id: "orders", label: `Customer Orders (${sellerOrders.length})`, icon: Truck },
             { id: "location", label: "Shop Location", icon: MapPin },
+            { id: "storepage", label: "My Store Page", icon: Store },
           ].map((tab) => {
             const Icon = tab.icon;
             const isSelected = activeTab === tab.id;
@@ -344,6 +346,8 @@ export default function Deskboard() {
             </span>
           </button>
         )}
+
+        {activeTab === "storepage" && <StoreSettings />}
 
         {activeTab === "location" && (
           <ShopLocationEditor onSaved={() => setHasShopLocation(true)} />

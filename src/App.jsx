@@ -21,6 +21,7 @@ export const App = createBrowserRouter([
       { path: "/service", lazy: page(() => import("./pages/Service.jsx")) },
       { path: "/settings", lazy: page(() => import("./pages/Settings.jsx")) },
       { path: "/productDetails/:id", lazy: page(() => import("./pages/ProductDetails.jsx")) },
+      { path: "/s/:slug", lazy: page(() => import("./pages/ShopStore.jsx")) },
       { path: "/searched/:productname", lazy: page(() => import("./pages/Searched.jsx")) },
       {
         element: <RequireAuth />,

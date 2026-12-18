@@ -7,6 +7,7 @@ import { Provider } from "react-redux";
 import { App } from "./App.jsx";
 import { registerSW } from "virtual:pwa-register";
 import { ThemeProvider } from "./components/ThemeContext.jsx";
+import { Analytics } from "@vercel/analytics/react"
 
 registerSW();
 
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <ThemeProvider>
           <RouterProvider router={App} />
+          <Analytics/>
       </ThemeProvider>
     </Provider>
   </StrictMode>,
