@@ -1,4 +1,3 @@
-//* eslint-disable no-unused-vars */
 import api from "./axios";
 
 export const createProduct = async (data) => {
@@ -13,19 +12,55 @@ export const getMyProduct = async () => {
   return api.get("/products/myproducts");
 };
 
-// export const editProduct = async (id, data) => {
-
-// }
+export const editProduct = async (id, data) => {
+  return api.put(`/products/edit/${id}`, data);
+};
 
 export const deleteProduct = async (id) => {
-  try {
-    return api.delete(`/products/delete/${id}`);
-  } catch (err) {
-    console.log(err);
-  }
+  return api.delete(`/products/delete/${id}`);
 };
 
 export const searchProduct = async (name) => {
-  const res = await api.get(`/products/search?q=${name}`);
-  return res.data;
+  try {
+    const res = await api.get(`/products/search?q=${encodeURIComponent(name)}`);
+    return res.data;
+  } catch (err) {
+    return { suggestions: [] };
+  }
+};
+
+export const searchResult = async (productname, sort = "") => {
+  try {
+    const res = await api.get(`/products/result/${encodeURIComponent(productname)}`, {
+      params: { sort },
+    });
+    return res.data?.products || [];
+  } catch (err) {
+    console.error("searchResult error:", err);
+    return [];
+  }
+};
+
+export const recentSearch = async () => {
+  try {
+    const res = await api.get("/products/recentsearch");
+    return res.data;
+  } catch (err) {
+    return { recentSearches: [] };
+  }
+};
+
+export const addProductReview = async (productId, reviewData) => {
+  return api.post(`/products/${productId}/reviews`, reviewData);
+};
+
+export default {
+  createProduct,
+  getMyProduct,
+  editProduct,
+  deleteProduct,
+  searchProduct,
+  searchResult,
+  recentSearch,
+  addProductReview,
 };

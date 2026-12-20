@@ -1,233 +1,320 @@
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { loginUser, signup } from "../Api/auth";
 import { authenticated } from "../redux/features/auth";
-import { setUser } from "../redux/features/user";
+import { useNavigate, useLocation } from "react-router-dom";
 import useSession from "../hooks/useSession.js";
+import { Eye, EyeOff, ShieldCheck, ArrowRight, Store, ShoppingBag, UserCheck } from "lucide-react";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
 
-const Login = () => {
-  const { saveSession } = useSession();
-
-  const [inputData, setInputData] = useState({
-    email: "",
-    password: "",
-  });
-
-  function handleChange(e) {
-    // e.preventDefault()
-    setInputData({ ...inputData, [e.target.name]: e.target.value });
-  }
-
+export default function Auth() {
+  const [isLogin, setIsLogin] = useState(true);
+  const [role, setRole] = useState("user");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  const dispactch = useDispatch();
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-
-    // server request and other thing with error handling
-    try {
-      const res = await loginUser(inputData);
-      dispactch(authenticated());
-      saveSession(res.data.user);
-      dispactch(setUser(res.data.user));
-      // console.log("Login successful.",res)
-    } catch (err) {
-      setError(err?.message || err);
-      console.log("while login getting error", err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // login
-  return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="text-center md:text-left">
-        <h2 className="text-4xl font-extrabold text-blue-900 tracking-tight">
-          Welcome Back
-        </h2>
-        <p className="text-blue-600/60 mt-2 font-medium">
-          Log in to your premium shopping account.
-        </p>
-      </div>
-      <form className="space-y-4" onSubmit={handleSubmit}>
-        <div className="group">
-          <input
-            onChange={handleChange}
-            name="email"
-            type="email"
-            className="w-full px-5 py-4 bg-blue-50/50 border border-blue-100 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all placeholder:text-blue-300"
-            placeholder="Email Address"
-          />
-        </div>
-        <div className="group">
-          <input
-            onChange={handleChange}
-            name="password"
-            type="password"
-            className="w-full px-5 py-4 bg-blue-50/50 border border-blue-100 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all placeholder:text-blue-300"
-            placeholder="Password"
-          />
-        </div>
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-        <button className="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 active:scale-[0.98] transition-all shadow-xl shadow-blue-200">
-          {loading ? "Signing in..." : "Sign In"}
-        </button>
-      </form>
-    </div>
-  );
-};
-
-const Signup = () => {
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
+
   const { saveSession } = useSession();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const from = useLocation().state?.from;
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (error) setError("");
+  };
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const dispactch = useDispatch();
-  async function handleSubmit(e) {
-    e.preventDefault();
+  const handleQuickDemoLogin = async (demoEmail, demoPassword, targetRole) => {
+    setFormData({
+      name: targetRole === "seller" ? "NEO Atelier (Demo)" : "Amanjeet (Demo)",
+      email: demoEmail,
+      password: demoPassword,
+    });
     setLoading(true);
+    setError("");
 
     try {
-      const res = await signup(form);
-      dispactch(authenticated());
-      saveSession(res.data.user);
-      dispactch(setUser(res.data.user));
+      const res = await loginUser({
+        email: demoEmail,
+        password: demoPassword,
+      });
+
+      if (res.data?.success) {
+        dispatch(authenticated());
+        saveSession(res.data.user, res.data.token);
+        if (targetRole === "seller") {
+          navigate(from || "/deskboard", { replace: true });
+        } else {
+          navigate(from || "/", { replace: true });
+        }
+      }
     } catch (err) {
-      setError(err.err.errors.name.message)
-      return console.log("signup error", err.err.errors.name.message);
+      setError(err?.message || "Demo login failed. Is the server running?");
     } finally {
       setLoading(false);
     }
-  }
+  };
 
-  // singup api
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      if (isLogin) {
+        if (!formData.email || !formData.password) {
+          setError("Please fill in both email and password");
+          setLoading(false);
+          return;
+        }
+
+        const res = await loginUser({
+          email: formData.email,
+          password: formData.password,
+        });
+
+        if (res.data?.success) {
+          dispatch(authenticated());
+          saveSession(res.data.user, res.data.token);
+          if (res.data.user.role === "seller") {
+            navigate(from || "/deskboard", { replace: true });
+          } else {
+            navigate(from || "/", { replace: true });
+          }
+        }
+      } else {
+        if (!formData.name || !formData.email || !formData.password) {
+          setError("Please provide all required fields");
+          setLoading(false);
+          return;
+        }
+
+        const res = await signup({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+          role,
+        });
+
+        if (res.data?.success) {
+          dispatch(authenticated());
+          saveSession(res.data.user, res.data.token);
+          if (role === "seller") {
+            navigate(from || "/deskboard", { replace: true });
+          } else {
+            navigate(from || "/", { replace: true });
+          }
+        }
+      }
+    } catch (err) {
+      console.error("Auth error:", err);
+      setError(err?.message || "Authentication failed. Please check your credentials.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="text-center md:text-left">
-        <h2 className="text-4xl font-extrabold text-blue-900 tracking-tight">
-          Create Account
-        </h2>
-        <p className="text-blue-600/60 mt-2 font-medium">
-          Join us for exclusive deals and faster checkout.
-        </p>
-      </div>
-      <form className="space-y-4" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          onChange={handleChange}
-          className="w-full px-5 py-4 bg-blue-50/50 border border-blue-100 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all placeholder:text-blue-300"
-          name="name"
-          placeholder="Full Name"
-        />
-        <input
-          type="email"
-          onChange={handleChange}
-          name="email"
-          className="w-full px-5 py-4 bg-blue-50/50 border border-blue-100 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all placeholder:text-blue-300"
-          placeholder="Email Address"
-        />
-        <input
-          type="password"
-          onChange={handleChange}
-          name="password"
-          className="w-full px-5 py-4 bg-blue-50/50 border border-blue-100 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all placeholder:text-blue-300"
-          placeholder="Password"
-        />
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-        <button className="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 active:scale-[0.98] transition-all shadow-xl shadow-blue-200">
-          {loading ? "Signing in..." : "Join Now"}
-        </button>
-      </form>
-    </div>
-  );
-};
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] flex flex-col font-sans transition-colors duration-200">
+      <Navbar />
 
-export default function Auth() {
-  const [signup, setSignup] = useState(false);
+      <main className="grow flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md bg-white dark:bg-[#131b2e] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/10 shadow-xl space-y-6">
+          {/* Header */}
+          <div className="text-center">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#991b1b] text-white shadow-sm mb-3 font-black text-lg">
+              N
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              {isLogin ? "Sign In to NEOSHOP" : "Create Real Account"}
+            </h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              {isLogin
+                ? "Enter your credentials or choose a quick demo account"
+                : "Real accounts are saved directly to MongoDB"}
+            </p>
+          </div>
 
-  //redux se puchhna higa ki authenticated user hai ki nahi
-  const { getSession } = useSession();
+          {/* QUICK DEMO ACCOUNTS BOX */}
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-white/5 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <UserCheck size={12} className="text-[#991b1b]" /> 1-Click Demo Accounts
+              </span>
+              <span className="text-[9px] font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded">
+                Pre-Loaded
+              </span>
+            </div>
 
-  const user = getSession();
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => handleQuickDemoLogin("buyer@test.com", "demo123", "user")}
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131b2e] hover:border-[#991b1b] text-left transition-all cursor-pointer"
+              >
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white">
+                  <ShoppingBag size={13} className="text-[#991b1b]" /> Demo Buyer
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">buyer@test.com</p>
+              </button>
 
-  if (user) {
-    return <Navigate to="/" replace />;
-  }
-
-  return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
-      {/* Main Card Container */}
-      <div className="bg-white w-full max-w-6xl rounded-[3rem] shadow-[0_30px_100px_rgba(30,58,138,0.15)] overflow-hidden flex flex-col md:flex-row min-h-175 transition-all duration-700 ease-in-out relative">
-        {/* Form Section */}
-        <div
-          className={`w-full md:w-1/2 p-10 md:p-20 flex flex-col justify-center bg-white transition-all duration-700 ease-in-out transform z-10 
-          ${signup ? "md:translate-x-full border-l border-blue-50" : "md:translate-x-0 border-r border-blue-50"}`}
-        >
-          <div className="max-w-sm mx-auto w-full">
-            {signup ? <Signup /> : <Login />}
-
-            <div className="mt-12 text-center">
-              <p className="text-blue-400 font-medium">
-                {signup ? "Already have an account?" : "New to our store?"}
-                <button
-                  onClick={() => setSignup(!signup)}
-                  className="ml-2 font-bold text-blue-700 hover:text-blue-900 underline underline-offset-4 transition-colors"
-                >
-                  {signup ? "Login" : "Sign Up"}
-                </button>
-              </p>
+              <button
+                type="button"
+                onClick={() => handleQuickDemoLogin("seller@test.com", "demo123", "seller")}
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131b2e] hover:border-[#b45309] text-left transition-all cursor-pointer"
+              >
+                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white">
+                  <Store size={13} className="text-[#b45309]" /> Demo Seller
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">seller@test.com</p>
+              </button>
             </div>
           </div>
-        </div>
 
-        {/* Image Section */}
-        <div
-          className={`absolute hidden md:block w-1/2 h-full top-0 bottom-0 overflow-hidden transition-all duration-700 ease-in-out
-          ${signup ? "left-0 translate-x-0" : "left-1/2 translate-x-0"}`}
-        >
-          <div className="relative w-full h-full group">
-            <img
-              src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop"
-              alt="Fashion Brand"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-2000 group-hover:scale-110"
-            />
-            {/* Blue Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-br from-blue-600/40 to-blue-900/80 flex flex-col justify-end p-16 text-white">
-              <div className="backdrop-blur-sm bg-white/10 p-8 rounded-3xl border border-white/20 transform transition-transform duration-700">
-                <h2 className="text-4xl font-bold mb-3 italic tracking-tight">
-                  Elegance Redefined
-                </h2>
-                <p className="text-blue-50 text-lg font-light">
-                  Experience the future of fashion shopping with us.
-                </p>
+          {/* Role Switcher (Sign Up only) */}
+          {!isLogin && (
+            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+              <button
+                type="button"
+                onClick={() => setRole("user")}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold text-xs transition-all ${
+                  role === "user"
+                    ? "bg-white dark:bg-[#1e293b] text-[#991b1b] shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <ShoppingBag size={13} /> Buyer Account
+              </button>
+              <button
+                type="button"
+                onClick={() => setRole("seller")}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold text-xs transition-all ${
+                  role === "seller"
+                    ? "bg-[#991b1b] text-white shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <Store size={13} /> Seller Account
+              </button>
+            </div>
+          )}
+
+          {/* Error Notice */}
+          {error && (
+            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/40 text-rose-600 text-xs font-semibold">
+              {error}
+            </div>
+          )}
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            {!isLogin && (
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="e.g. Amanjeet Kumar"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                  required={!isLogin}
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Email Address
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@example.com"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="••••••••"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white pr-9"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                >
+                  {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
               </div>
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-xl font-bold text-xs text-white bg-[#991b1b] hover:bg-[#7f1d1d] shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  Connecting...
+                </span>
+              ) : (
+                <>
+                  {isLogin ? "Sign In to Account" : "Register Real Account in Database"}
+                  <ArrowRight size={15} />
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* Switch Login / Signup */}
+          <div className="pt-4 border-t border-slate-100 dark:border-white/5 text-center text-xs">
+            <span className="text-slate-400">
+              {isLogin ? "Don't have an account yet?" : "Already registered?"}{" "}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setIsLogin(!isLogin);
+                setError("");
+              }}
+              className="font-bold text-[#991b1b] hover:underline cursor-pointer"
+            >
+              {isLogin ? "Create account" : "Sign in here"}
+            </button>
+          </div>
+
+          <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+            <ShieldCheck size={13} className="text-emerald-500" />
+            <span>MongoDB Atlas Connected • 100% Real Database Persistence</span>
           </div>
         </div>
+      </main>
 
-        {/* Mobile-only Image (Top of the form) */}
-        <div className="md:hidden w-full h-48 absolute bottom-0 overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop"
-            className="w-full h-full object-cover"
-            alt="mobile-header"
-          />
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 }

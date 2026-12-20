@@ -3,14 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/index.css">
-    <title>Neo Ecommerce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NEO | Premium E-Commerce & Marketplace</title>
+    <meta name="description" content="NEO Marketplace - Discover artisan collections in Fiery Crimson, Burnt Gold, and Retro Ice. Connect with verified sellers across India." />
+    <!-- Google Fonts for elevated, luxury typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      // Apply the saved theme before first paint to avoid a dark/light flash.
+      try {
+        var t = localStorage.getItem("theme");
+        var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (e) {}
+    </script>
   </head>
-  <body>
-    <main>
-      <div id="root"></div>
-    </main>
+  <body class="bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white antialiased transition-colors duration-200">
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

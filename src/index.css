@@ -1,679 +1,138 @@
 @import "tailwindcss";
 
-/* * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-} */
-html,
-body {
-    height: 100%;
-    width: 100%;
-    overflow-x: hidden;
-}
+@variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   NEO THEME SYSTEM: Sophisticated Color Theory (Max 2 Main Accents + Neutrals)
+   Primary: Refined Deep Crimson (#991B1B)
+   Secondary / Accent: Burnished Gold (#D97706 / #B45309)
+   Base: Deep Obsidian Slate (#0B0F19 / #131B2E) & Crisp Light (#F8FAFC / #FFFFFF)
+   ========================================================================== */
 
 :root {
-    /* color */
-    --primary-color: white;
-    --secondary-color: rgb(26, 25, 25);
-    --theme-color: #2865de;
-    --sec2-color: #f5f5f7;
+  --primary-brand: #991b1b;
+  --primary-hover: #7f1d1d;
+  --secondary-accent: #d97706;
+  --secondary-hover: #b45309;
 
-    /* =========================================
-     1. PRIMITIVES (Raw Values)
-     Don't use these directly in your UI components.
-     ========================================= */
-
-    /* Brand Palette (e.g., Blue) */
-    --palette-brand-50: #eff6ff;
-    --palette-brand-100: #dbeafe;
-    --palette-brand-500: #3b82f6;
-    /* Main Brand Color */
-    --palette-brand-600: #2563eb;
-    /* Hover State */
-    --palette-brand-900: #1e3a8a;
-
-    /* Neutrals (Grays) */
-    --palette-gray-0: #ffffff;
-    --palette-gray-50: #f9fafb;
-    --palette-gray-100: #f3f4f6;
-    --palette-gray-200: #e5e7eb;
-    --palette-gray-300: #d1d5db;
-    --palette-gray-500: #6b7280;
-    --palette-gray-700: #374151;
-    --palette-gray-800: #1f2937;
-    --palette-gray-900: #111827;
-    --palette-gray-950: #030712;
-
-    /* Functional Colors */
-    --palette-error: #ef4444;
-    --palette-success: #22c55e;
-    --palette-warning: #f59e0b;
-
-    /* Typography Scale (Major Third or Perfect Fourth) */
-    --font-size-xs: 0.75rem;
-    /* 12px */
-    --font-size-sm: 0.875rem;
-    /* 14px */
-    --font-size-base: 1rem;
-    /* 16px */
-    --font-size-lg: 1.125rem;
-    /* 18px */
-    --font-size-xl: 1.25rem;
-    /* 20px */
-    --font-size-2xl: 1.5rem;
-    /* 24px */
-    --font-size-3xl: 1.875rem;
-    /* 30px */
-
-    /* Spacing System (4px Grid) */
-    --space-1: 0.25rem;
-    /* 4px */
-    --space-2: 0.5rem;
-    /* 8px */
-    --space-3: 0.75rem;
-    /* 12px */
-    --space-4: 1rem;
-    /* 16px */
-    --space-6: 1.5rem;
-    /* 24px */
-    --space-8: 2rem;
-    /* 32px */
-    --space-12: 3rem;
-    /* 48px */
-
-    /* Radius */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-full: 9999px;
-
-    /* =========================================
-     2. SEMANTICS (Theming Layer)
-     Use THESE variables in your CSS classes.
-     ========================================= */
-
-    /* Backgrounds */
-    --bg-page: var(--palette-gray-0);
-    --bg-surface: var(--palette-gray-50);
-    --bg-surface-hover: var(--palette-gray-100);
-
-    /* Text */
-    --text-primary: var(--palette-gray-900);
-    --text-secondary: var(--palette-gray-500);
-    --text-inverse: var(--palette-gray-0);
-
-    /* Borders */
-    --border-default: var(--palette-gray-200);
-    --border-focus: var(--palette-brand-500);
-
-    /* Action / Brand */
-    --action-primary-bg: var(--palette-brand-500);
-    --action-primary-hover: var(--palette-brand-600);
-    --action-primary-text: var(--palette-gray-0);
-
-    /* Feedback */
-    --status-error: var(--palette-error);
-    --status-success: var(--palette-success);
-
-    /* Layout / Z-Index */
-    --z-overlay: 100;
-    --z-modal: 1000;
-    --z-toast: 9999;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
 }
 
-/* =========================================
-   3. DARK MODE OVERRIDES
-   Redefine semantic variables, NOT primitives.
-   ========================================= */
-[data-theme="dark"] {
-    /* Backgrounds */
-    --bg-page: var(--palette-gray-950);
-    --bg-surface: var(--palette-gray-800);
-    --bg-surface-hover: var(--palette-gray-700);
+.dark {
+  --primary-brand: #991b1b;
+  --primary-hover: #7f1d1d;
+  --secondary-accent: #d97706;
+  --secondary-hover: #b45309;
 
-    /* Text */
-    --text-primary: var(--palette-gray-50);
-    --text-secondary: var(--palette-gray-300);
-
-    /* Borders */
-    --border-default: var(--palette-gray-700);
-
-    /* Actions (might need adjustment for contrast) */
-    --action-primary-bg: var(--palette-brand-600);
-    --action-primary-hover: var(--palette-brand-500);
-
-
+  --bg-page: #0b0f19;
+  --bg-card: #131b2e;
+  --bg-card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
 }
 
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* "clip" hides sideways overflow without turning body into a scroll container */
+body {
+  overflow-x: clip;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 0px;
+  width: 6px;
+  height: 6px;
 }
-
-header {
-    background-color: var(--secondary-color);
-    border: 0px;
-
-}
-
-nav {
-    box-shadow: 2px 0px 5px rgb(214, 214, 214);
-    color: var(--sec2-color);
-    padding: var(--space-6);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 99;
-}
-
-nav svg {
-    margin: 0px 10px;
-}
-
-main {
-    height: 100%;
-    width: 100vw;
-    background-color: var(--primary-color);
-    color: rgb(0, 0, 0);
-}
-
-input {
-    color: black;
-}
-
-.logo {
-    padding: 20px 30px;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-.mten {
-    margin-top: 80px;
-}
-
-.flexgrow {
-    flex-grow: 1;
-}
-
-.flexshrink {
-    flex-shrink: 1;
-}
-
-section {
-    height: 100%;
-    padding-top: 25px;
-    color: black;
-}
-
-.section {
-    padding-top: 20px;
-}
-
-.account {
-    display: block;
-}
-
-.menuIcon {
-    display: none;
-}
-
-.search_filter {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    margin-top: 10px;
-    padding: 5px;
-}
-
-.search_filter .search {
-    display: none;
-}
-
-/* .mainSearch{
-    background-color: red;
-} */
-.searchlable {
-    border-radius: 10px;
-    width: 30vw;
-    box-shadow: 2px 2px 5px rgb(209, 209, 209);
-}
-
-.searchlable svg {
-    margin: 7px;
-}
-
-svg,
-button {
-    cursor: pointer;
-}
-
-.searchlable input {
-    padding: 5px;
-    font-size: 18px;
-    flex-grow: 1;
-}
-
-.searchlable input::highlight {
-    border: none;
-}
-
-.filter {
-    display: flex;
-}
-
-.filter div {
-    display: flex;
-    padding: 2px 20px;
-    margin: 4px 20px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: .3s;
-}
-
-.filter div:hover {
-    scale: 1.03;
-    box-shadow: 0px 2px 3px rgba(211, 211, 211, 0.904);
-}
-
-
-@keyframes slide-in {
-    from {
-        transform: translateX(-100%);
-        /* Start off-screen to the right */
-        opacity: 0;
-    }
-
-    to {
-        transform: translateX(0);
-        /* End at its original position */
-        opacity: 1;
-    }
-}
-
-.map {
-    margin-top: 25px;
-    border-radius: 5px;
-}
-
-.Alloption {
-    animation-name: slide-in;
-    animation-duration: .3s;
-    padding-bottom: 20px;
-    overflow-x: visible;
-    background-color: rgba(0, 98, 255, 0.959);
-    color: black;
-    mix-blend-mode: blur(20px);
-}
-
-.namesInAll {
-    padding: 5px 20px;
-    cursor: pointer;
-    margin: 5px;
-    color: white;
-    transition: .3s;
-}
-
-.namesInAll:hover {
-    scale: 1.1;
-}
-section{
-    margin-top:65px ;
-}
-
-
-@keyframes slow {
-    0% {
-        opacity: 0;
-    }
-
-    50% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
-}
-
-.cut {
-    animation-name: slow;
-    animation-duration: .7s;
-}
-
-/* main */
-.Ads {
-    display: flex;
-    justify-content: space-between;
-    height: 450px;
-    padding: 10px;
-    position: relative;
-    transform: translateX(-50%);
-    margin-top: 20px;
-}
-
-.gap {
-    font-size: 20px;
-    margin: 10px 35px;
-}
-
-table {
-    height: 100%;
-}
-
-tr {
-    height: 50%;
-    width: 100%;
-}
-
-td {
-    margin: 5px;
-    width: 45%;
-    height: 50%;
-    border: 2px solid white;
-    border-radius: 10px;
-    position: relative;
-    color: white;
-    overflow: hidden;
-    transition: .3s;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    border: 2px solid white;
-    background-color: white;
-    cursor: pointer;
-}
-
-td:hover {
-    scale: 1.03;
-    box-shadow: 0px 3px 4px rgba(128, 128, 128, 0.795);
-}
-
-.offerTag {
-    background-color: #1e3b8ab7;
-    position: absolute;
-    top: 0px;
-    padding: 10px;
-    font-weight: 600;
-    font-size: 20px;
-    border-bottom-right-radius: 10px;
-}
-
-.more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    font-weight: 600;
-    background-color: rgba(87, 87, 87, 0.79);
-    cursor: pointer;
-}
-
-.ad {
-    z-index: 0;
-    height: 100%;
-    width: 500px;
-    border-radius: var(--radius-md);
-    background-position: center;
-    overflow: hidden;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.ad div {
-    padding: 40px 25px;
-    position: absolute;
-    width: 100%;
-    bottom: 0px;
-    background: linear-gradient(rgba(255, 255, 255, 0), rgba(33, 33, 33, 0.772));
-}
-
-.ad h2,
-.ad p {
-    margin: 10px 0px;
-}
-
-.ad button {
-    margin: 10px 0px;
-    padding: 10px 25px;
-    border-radius: var(--radius-md);
-}
-
-.Ads h1 {
-    color: black;
-}
-
-.heading {
-    color: black;
-    font-size: 25px;
-    font-weight: 700;
-    margin-top: 20px;
-    padding: 0px 30px;
-}
-
-.categories {
-    padding: 20px 20px;
-    /* flex-wrap: wrap; */
-    justify-content: space-around;
-    width: 100%;
-    overflow-x: scroll;
-}
-
-.categories div div {
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    margin: 10px;
-    outline: 5px solid var(--palette-gray-700);
-}
-
-.categories div p {
-    margin-top: 10px;
-    font-weight: 600;
-    color: var(--palette-gray-700);
-}
-
-.tranding {
-    margin: 20px 0px;
-    padding: 0px 10px;
-    width: 100%;
-    overflow-x: scroll;
-    overflow-y: hidden;
-}
-
-.tranding::-webkit-scrollbar {
-    width: 0px;
-}
-
-.list {
-    margin: 15px;
-    height: 320px;
-}
-
-.All {
-    padding: 10px 20px;
-
-}
-
-.group {
-    cursor: pointer;
-    min-width: 180px;
-}
-
-.badge {
-    padding: 5px 20px;
-}
-
-.heart {
-    padding: 7px;
-}
-
-.star {
-    padding: 12px;
-}
-
-.star div {
-    margin-bottom: 10px;
-}
-
-.group h3 {
-    font-size: 20px;
-    margin-bottom: 5px;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
-
-.price {
-    width: 100%;
-    margin-top: 10px;
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
 }
-
-.price button {
-    padding: 10px 25px;
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
 }
-
-.price {
-    padding: 0px 20px;
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
-.rating {
-    justify-content: space-between;
-    margin: 20px 0px;
+.scrollbar-none {
+  scrollbar-width: none;
 }
-
-.rating .cart {
-    background-color: rgb(25, 93, 230);
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
-/* footer */
-footer {
-    padding: 50px 20px;
+:focus-visible {
+  outline: 2px solid var(--secondary-accent);
+  outline-offset: 2px;
 }
 
-footer div {
-    /* margin: auto; */
-    padding: 5px 100px;
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
 }
-
-h3 {
-    font-size: 20px;
-    font-weight: 600;
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
 }
-
-.bottomNav .active {
-    transition: 3s;
-    scale: 1.1;
-    border-bottom: 2px solid blue;
+@keyframes shimmer {
+  to { background-position: -200% 0; }
 }
 
-/* footer */
-/* footer{
-    margin-bottom: 500px;
-} */
-li {
-    cursor: pointer;
+.route-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 3px;
+  z-index: 100;
+  background: var(--secondary-accent);
+  animation: progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
 }
-
-li:hover {
-    color: white;
+@keyframes progress {
+  from { width: 0; }
+  to { width: 90%; }
 }
 
-.social li {
-    margin: 0px 10px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-footer svg:hover {
-    transition: .5s;
-    scale: 1.23;
+/* ---------- Mobile-first basics ---------- */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], select, label, summary { touch-action: manipulation; }
 
+/* iOS zooms the page when a field under 16px gets focus. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+  /* Footer links: finger-sized rows instead of 16px text lines. */
+  footer ul a { display: inline-block; padding-block: 0.5rem; }
 }
-
-@media (max-width:900px) {
-    footer {
-        padding-bottom: 100px;
-    }
-    section{
-        margin-top: 5px;
-    }
-    footer div {
-        /* margin: auto; */
-        padding: 5px;
-    }
-
-    .All {
-        padding: 10px;
-    }
-
-    .account {
-        display: none;
-    }
-
-    .menuIcon {
-        display: block;
-    }
 
-    .search_filter .search {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+/* Room for the iPhone home bar under fixed bottom bars. */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.bottom-bar-offset { bottom: calc(4rem + env(safe-area-inset-bottom)); }
 
-    .mainSearch {
-        display: none;
-    }
-
-    .searchlable {
-        width: 90vw;
-    }
-
-    .ad {
-        width: 97vw;
-    }
-
-    .Ads div {
-        width: 100vw;
-        flex-direction: row-reverse;
-    }
-
-    .mten {
-        margin-top: 0px;
-    }
-
-    .filter {
-        display: none;
-    }
-
-    /* tr {
-        width: 100%;
-    } */
-    table {
-        width: 100vw;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    tr {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        /* flex-direction: column; */
-    }
-
-    td {
-        height: 100%;
-        width: 100%;
-    }
-
-    .gap {
-        margin: 0px;
-    }
-}
+/* Horizontal strips (tabs, chips): swipe without a scrollbar. */
+.swipe-x { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.swipe-x::-webkit-scrollbar { display: none; }
+.swipe-x > * { scroll-snap-align: start; flex-shrink: 0; }
