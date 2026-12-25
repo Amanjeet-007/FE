@@ -21,9 +21,9 @@ export default function BuyerLocationBar() {
   };
 
   return (
-    <div className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#181B20] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="mb-5 rounded-2xl border border-orange-200/70 dark:border-[#D9532F]/30 bg-orange-50/70 dark:bg-[#D9532F]/10 px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-3">
       <div className="flex items-center gap-2 min-w-0 grow text-xs">
-        <MapPin size={16} className="shrink-0 text-sky-600" />
+        <MapPin size={18} className="shrink-0 text-[#D9532F]" />
         {location ? (
           <span className="truncate" title={location.label}>
             Distances measured from{" "}
@@ -31,7 +31,8 @@ export default function BuyerLocationBar() {
           </span>
         ) : (
           <span className="text-slate-600 dark:text-slate-300">
-            Share your location to see how far each shop is from you.
+            <span className="block font-bold text-slate-900 dark:text-white text-sm">Find nearby local sellers</span>
+            Share your location to see how far each product is from you.
           </span>
         )}
       </div>
@@ -40,7 +41,7 @@ export default function BuyerLocationBar() {
         <button
           onClick={detect}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-lg bg-[#D9532F] hover:bg-[#C14625] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
         >
           {loading ? <Loader2 size={13} className="animate-spin" /> : <LocateFixed size={13} />}
           {location ? "Refresh" : "Use my location"}

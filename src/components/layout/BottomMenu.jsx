@@ -1,8 +1,12 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { Home, Store, Heart, User, Package } from "lucide-react";
 
 export default function BottomMenu() {
+  const { pathname } = useLocation();
+  // The bag has its own fixed order button in this spot.
+  if (pathname === "/cart") return null;
+
   const options = [
     { path: "/", icon: Home, label: "Home" },
     { path: "/store", icon: Store, label: "Store" },

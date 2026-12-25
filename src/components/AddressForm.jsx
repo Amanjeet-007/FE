@@ -8,9 +8,9 @@ const FIELDS = [
   { name: "pincode", label: "PIN code", autoComplete: "postal-code", inputMode: "numeric", pattern: "[1-9][0-9]{5}", title: "6-digit PIN code", maxLength: 6 },
 ];
 
-export default function AddressForm({ id, value, onChange, onSubmit }) {
+export default function AddressForm({ id, value, onChange, onSubmit, bare = false, children }) {
   return (
-    <form id={id} onSubmit={onSubmit} className="p-5 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm">
+    <form id={id} onSubmit={onSubmit} className={bare ? "" : "p-5 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm"}>
       <h2 className="text-base font-bold mb-3">Delivery address</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {FIELDS.map(({ name, label, wide, ...input }) => (
@@ -27,6 +27,7 @@ export default function AddressForm({ id, value, onChange, onSubmit }) {
           </label>
         ))}
       </div>
+      {children}
     </form>
   );
 }

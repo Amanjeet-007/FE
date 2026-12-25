@@ -13,16 +13,20 @@ import { formatDistance } from "../../utils/geo";
 // from the time the order went out for delivery, so a page refresh keeps its position.
 const SIM_SPEED = 20;
 
-const emojiIcon = (emoji, bg, size = 38) =>
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Round terracotta marker with an optional label next to it (the label text is escaped).
+const pinIcon = (emoji, { bg = "#D9532F", size = 38, label = "", sub = "" } = {}) =>
   L.divIcon({
     className: "",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:${size / 2}px">${emoji}</div>`,
+    html: `<div style="position:relative;width:${size}px;height:${size}px">
+      <div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:${size / 2}px">${emoji}</div>
+      ${label ? `<div style="position:absolute;left:${size + 6}px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.95);color:#121417;border-radius:10px;padding:3px 8px;font:600 11px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)">${escapeHtml(label)}${sub ? `<br><span style="font-weight:400;color:#6b7280">${escapeHtml(sub)}</span>` : ""}</div>` : ""}
+    </div>`,
   });
-const storeIcon = emojiIcon("🏪", "#0284C7");
-const homeIcon = emojiIcon("🏠", "#10b981");
-const riderIcon = emojiIcon("🛵", "#ffffff", 40);
+const riderIcon = pinIcon("🛵", { bg: "#ffffff", size: 42 });
 
 function Fit({ points }) {
   const map = useMap();
@@ -39,7 +43,7 @@ const fmtMinutes = (sec) => {
   return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
 };
 
-export default function DeliveryRouteMap({ orderId, status }) {
+export default function DeliveryRouteMap({ orderId, status, onLoaded }) {
   const [data, setData] = useState(null); // tracking payload
   const [route, setRoute] = useState(null);
   const [error, setError] = useState("");
@@ -49,7 +53,7 @@ export default function DeliveryRouteMap({ orderId, status }) {
     let cancelled = false;
     setData(null); setRoute(null); setError("");
     getOrderTracking(orderId)
-      .then((res) => !cancelled && setData(res.data))
+      .then((res) => { if (!cancelled) { setData(res.data); onLoaded?.(res.data); } })
       .catch((e) => !cancelled && setError(e?.message || "Could not load the delivery map"));
     return () => { cancelled = true; };
     // Refetch when the status changes so "out for delivery" picks up its start time.
@@ -110,7 +114,7 @@ export default function DeliveryRouteMap({ orderId, status }) {
   const ahead = [rider.position].concat(route.points.slice(rider.index + 1));
 
   return (
-    <div className="bg-white dark:bg-[#181B20] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-[#181B20] rounded-2xl border border-slate-200/80 dark:border-white/10 overflow-hidden h-full flex flex-col">
       <div className="p-3.5 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <MapPin className="text-[#D9532F] shrink-0" size={16} />
@@ -123,7 +127,7 @@ export default function DeliveryRouteMap({ orderId, status }) {
         )}
       </div>
 
-      <div className="h-72 w-full relative z-0">
+      <div className="h-72 sm:h-96 lg:h-auto lg:min-h-[26rem] grow w-full relative z-0">
         <MapContainer center={route.points[0]} zoom={14} scrollWheelZoom={false} className="h-full w-full">
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -131,12 +135,17 @@ export default function DeliveryRouteMap({ orderId, status }) {
             maxZoom={19}
           />
           <Fit points={route.points} />
-          <Polyline positions={ahead} pathOptions={{ color: "#10b981", weight: 5, opacity: 0.9, dashArray: route.estimated ? "10 8" : undefined }} />
-          <Polyline positions={traveled} pathOptions={{ color: "#64748b", weight: 5, opacity: 0.9 }} />
-          <Marker position={[data.store.lat, data.store.lng]} icon={storeIcon} />
-          <Marker position={[data.customer.lat, data.customer.lng]} icon={homeIcon} />
+          <Polyline positions={ahead} pathOptions={{ color: "#D9532F", weight: 5, opacity: 0.9, dashArray: route.estimated ? "10 8" : undefined }} />
+          <Polyline positions={traveled} pathOptions={{ color: "#9ca3af", weight: 5, opacity: 0.9 }} />
+          <Marker position={[data.store.lat, data.store.lng]} icon={pinIcon("🏪", { label: data.store.name, sub: "Partner shop" })} />
+          <Marker position={[data.customer.lat, data.customer.lng]} icon={pinIcon("🏠", { bg: "#6b4f3a", label: "Home" })} />
           {(outForDelivery || done) && <Marker position={rider.position} icon={riderIcon} zIndexOffset={1000} />}
         </MapContainer>
+        {outForDelivery && !done && (
+          <div className="absolute bottom-3 left-3 z-[500] px-3 py-1.5 rounded-xl bg-white/95 text-[#121417] text-xs font-semibold shadow-md">
+            🛵 Delivery partner on the way · {formatDistance(remainingM / 1000)} away
+          </div>
+        )}
       </div>
 
       <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">

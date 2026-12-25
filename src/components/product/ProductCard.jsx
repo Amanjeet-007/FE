@@ -138,12 +138,10 @@ function ProductCard({ product, onWishlistChange = null, showDistance = false })
             {distanceLabel && (
               <span
                 className="max-w-full px-2 py-0.5 rounded-full bg-white/95 text-[#121417] text-[11px] font-medium flex items-center gap-1 shadow-sm"
-                title={product.shop?.name ? `${product.shop.name}, about ${distanceLabel} away (straight line)` : undefined}
+                title={`About ${distanceLabel} away (straight line)`}
               >
                 <MapPin size={11} className="shrink-0 text-[#0284C7]" />
-                <span className="truncate">
-                  ~{distanceLabel} away{product.shop?.name ? ` • ${product.shop.name}` : ""}
-                </span>
+                <span className="truncate">~{distanceLabel} away</span>
               </span>
             )}
           </div>

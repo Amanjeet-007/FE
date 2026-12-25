@@ -7,6 +7,7 @@ import { getSellerAnalytics, getSellerOrders, getShopLocation } from "../Api/sel
 import ShopLocationEditor from "../components/map/ShopLocationEditor";
 import StoreSettings from "../components/store/StoreSettings";
 import StoreLinkCard from "../components/store/StoreLinkCard";
+import StudioOverview from "../components/seller/StudioOverview";
 import { updateOrderStatus } from "../Api/order";
 import useSession from "../hooks/useSession";
 import { useNavigate, Link } from "react-router-dom";
@@ -19,10 +20,9 @@ import {
   Edit,
   Eye,
   Truck,
-  Clock,
   X,
-  Database,
   MapPin,
+  BadgeCheck,
 } from "lucide-react";
 
 export default function Deskboard() {
@@ -234,78 +234,31 @@ export default function Deskboard() {
     }
   };
 
-  // 1. DEMO STATS: Provided only for Demo Merchant account to review fully populated dashboard
-  const demoStats = [
-    { label: "Demo Revenue", value: "₹18,450", change: "+14.2% demo metrics", positive: true },
-    { label: "Orders Received", value: "28", change: "+6 simulated orders", positive: true },
-    { label: "Active Listings", value: products.length > 0 ? products.length.toString() : "4", change: "In stock", positive: true },
-    { label: "Seller Rating", value: "4.9 ★", change: "Top Rated Badge", positive: true },
-  ];
-
-  // 2. REAL STATS: For real registered accounts, calculate strictly from MongoDB!
-  const realTotalRevenue = sellerOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
-  const realLowStock = products.filter((p) => p.stock <= 5).length;
-  const realStats = [
-    {
-      label: "Total Sales Revenue",
-      value: "₹" + realTotalRevenue.toLocaleString("en-IN"),
-      change: sellerOrders.length > 0 ? `${sellerOrders.length} orders total` : "No sales yet",
-      positive: realTotalRevenue > 0,
-    },
-    {
-      label: "Orders Received",
-      value: sellerOrders.length.toString(),
-      change: sellerOrders.length > 0 ? "Direct from database" : "Awaiting first order",
-      positive: sellerOrders.length > 0,
-    },
-    {
-      label: "Active Catalog Listings",
-      value: products.length.toString(),
-      change: `${realLowStock} low stock items`,
-      positive: realLowStock === 0,
-    },
-    {
-      label: "Merchant Status",
-      value: "Active",
-      change: "MongoDB Verified Account",
-      positive: true,
-    },
-  ];
-
-  const displayStats = isDemo ? (analytics?.stats?.length ? analytics.stats : demoStats) : realStats;
-
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Seller Studio Header */}
-        <div className="bg-[#121417] p-6 sm:p-8 rounded-3xl border border-slate-800 text-white shadow-xl mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                <Store size={12} className="text-[#D9532F]" /> Verified Merchant
-              </span>
-              <span className="text-xs text-slate-400">
-                {isDemo ? "Demo Sandbox Environment" : "Live MongoDB Account"}
-              </span>
+        <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-11 h-11 rounded-full bg-[#D9532F] text-white font-bold flex items-center justify-center shrink-0" aria-hidden="true">
+              {(user?.name || "S").charAt(0).toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <h1 className="font-bold text-lg sm:text-xl leading-tight truncate">Seller Studio</h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                <BadgeCheck size={13} className="text-emerald-500 shrink-0" /> {user?.name || "Merchant"}
+                {isDemo && <span className="ml-1 text-amber-600">· demo</span>}
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold">
-              NEO Seller Studio
-            </h1>
-            <p className="text-xs text-slate-400 mt-1 max-w-lg">
-              Manage inventory, fulfill orders, review store metrics, and launch new catalog drops.
-            </p>
           </div>
-
-          <div className="shrink-0 flex items-center gap-3">
-            <button
-              onClick={openCreateModal}
-              className="px-5 py-2.5 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <Plus size={15} /> Publish New Product
-            </button>
-          </div>
+          <button
+            onClick={openCreateModal}
+            className="shrink-0 px-4 sm:px-5 min-h-11 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white font-bold text-sm transition-colors flex items-center gap-2 cursor-pointer"
+          >
+            <Plus size={16} /> <span><span className="hidden sm:inline">Publish New Product</span><span className="sm:hidden">Publish</span></span>
+          </button>
         </div>
 
         {!isDemo && <StoreLinkCard onManage={() => setActiveTab("storepage")} />}
@@ -313,11 +266,11 @@ export default function Deskboard() {
         {/* Tab Controls */}
         <div className="flex border-b border-slate-200 dark:border-white/10 mb-6 sm:mb-8 gap-5 sm:gap-8 swipe-x -mx-4 px-4 sm:mx-0 sm:px-0">
           {[
-            { id: "overview", label: "Studio Overview", icon: TrendingUp },
-            { id: "products", label: `My Products (${products.length})`, icon: Package },
-            { id: "orders", label: `Customer Orders (${sellerOrders.length})`, icon: Truck },
-            { id: "location", label: "Shop Location", icon: MapPin },
-            { id: "storepage", label: "My Store Page", icon: Store },
+            { id: "overview", label: "Studio Overview", short: "Overview", icon: TrendingUp },
+            { id: "products", label: `My Products (${products.length})`, short: "Products", icon: Package },
+            { id: "orders", label: `Customer Orders (${sellerOrders.length})`, short: "Orders", icon: Truck },
+            { id: "location", label: "Shop Location", short: "Location", icon: MapPin },
+            { id: "storepage", label: "My Store Page", short: "Store", icon: Store },
           ].map((tab) => {
             const Icon = tab.icon;
             const isSelected = activeTab === tab.id;
@@ -332,7 +285,8 @@ export default function Deskboard() {
                 }`}
               >
                 <Icon size={15} />
-                <span>{tab.label}</span>
+                <span className="sm:hidden">{tab.short}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
@@ -358,128 +312,15 @@ export default function Deskboard() {
 
         {/* TAB 1: OVERVIEW & STATS */}
         {activeTab === "overview" && (
-          <div className="space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {displayStats.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white dark:bg-[#181B20] rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 shadow-sm"
-                >
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    {item.label}
-                  </p>
-                  <h3 className="text-2xl font-bold mt-1 text-slate-900 dark:text-white">
-                    {item.value}
-                  </h3>
-                  <div
-                    className={`inline-flex items-center mt-2.5 px-2 py-0.5 rounded text-[10px] font-bold ${
-                      item.positive
-                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400"
-                        : "bg-orange-50 dark:bg-orange-950/30 text-rose-600"
-                    }`}
-                  >
-                    {item.change}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Recent Orders Overview */}
-              <div className="lg:col-span-2 bg-white dark:bg-[#181B20] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    Recent Customer Activity
-                  </h3>
-                  <button
-                    onClick={() => setActiveTab("orders")}
-                    className="text-xs font-semibold text-[#D9532F] hover:underline"
-                  >
-                    View All Orders &rarr;
-                  </button>
-                </div>
-
-                {sellerOrders.length === 0 && !isDemo ? (
-                  <div className="py-12 text-center text-xs text-slate-400">
-                    <Database size={24} className="mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-                    No orders placed yet for your catalog listings in the database.
-                  </div>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-slate-100 dark:border-white/5 text-slate-400 uppercase tracking-wider pb-2">
-                          <th className="pb-2">Order ID</th>
-                          <th className="pb-2">Customer</th>
-                          <th className="pb-2">Amount</th>
-                          <th className="pb-2">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-white/5">
-                        {(sellerOrders.length > 0 ? sellerOrders : (analytics?.recentOrders || [])).slice(0, 5).map((ord) => (
-                          <tr key={ord.id || ord._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                            <td className="py-3 font-mono font-bold text-slate-700 dark:text-slate-300">
-                              {ord.orderId || ord.id || "#ORD-1092"}
-                            </td>
-                            <td className="py-3 font-medium">
-                              {ord.shippingAddress?.fullName || ord.customer || "Customer"}
-                            </td>
-                            <td className="py-3 font-bold text-slate-900 dark:text-white">
-                              {typeof ord.totalAmount === "number" ? `₹${ord.totalAmount}` : (ord.amount || "₹3,499")}
-                            </td>
-                            <td className="py-3">
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                                {ord.orderStatus || ord.status || "Processing"}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-
-              {/* Top Seller Highlights */}
-              <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  Top Performing Drops
-                </h3>
-
-                {products.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-8 text-center">
-                    No products published yet in your store.
-                  </p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {products.slice(0, 4).map((p) => (
-                      <div
-                        key={p._id}
-                        className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between gap-3"
-                      >
-                        <img
-                          src={p.images?.[0]?.name || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100"}
-                          alt={p.name}
-                          className="w-10 h-10 object-cover rounded-lg bg-white shrink-0"
-                        />
-                        <div className="grow truncate">
-                          <p className="text-xs font-semibold truncate text-slate-800 dark:text-white">
-                            {p.name}
-                          </p>
-                          <p className="text-[10px] text-slate-400">
-                            Stock: {p.stock} • Sold: {p.soldCount || 0}
-                          </p>
-                        </div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white">
-                          ₹{p.price}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <StudioOverview
+            orders={sellerOrders}
+            products={products}
+            fallbackOrders={analytics?.recentOrders || []}
+            isDemo={isDemo}
+            hasShopLocation={hasShopLocation}
+            onViewOrders={() => setActiveTab("orders")}
+            onViewLocation={() => setActiveTab("location")}
+          />
         )}
 
         {/* TAB 2: MY PRODUCTS */}
