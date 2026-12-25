@@ -19,7 +19,7 @@ export default function Footer() {
 
             {/* Col 2: Consumer Hub */}
             <div>
-              <h4 className="text-xs font-black uppercase tracking-wider dark:text-white text-slate-900  mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-wider dark:text-white text-slate-900  mb-4">
                 Shopper Experience
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-900 dark:text-white">
@@ -53,7 +53,7 @@ export default function Footer() {
 
             {/* Col 3: Merchant & Seller Hub */}
             <div>
-              <h4 className="text-xs font-black uppercase tracking-wider text-white mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
                 Merchant Services
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-400">
@@ -89,7 +89,7 @@ export default function Footer() {
 
             {/* Col 4: Platform Security & Policy */}
             <div>
-              <h4 className="text-xs font-black uppercase tracking-wider text-white mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
                 Trust & Security
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-400">

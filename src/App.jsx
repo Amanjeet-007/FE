@@ -32,6 +32,7 @@ export const App = createBrowserRouter([
           { path: "/track", lazy: page(() => import("./pages/OrderTracker.jsx")) },
           { path: "/order", lazy: page(() => import("./pages/OrderTracker.jsx")) },
           { path: "/deskboard", lazy: page(() => import("./pages/Deskboard.jsx")) },
+          { path: "/admin", lazy: page(() => import("./pages/Admin.jsx")) },
           { path: "/request", lazy: page(() => import("./pages/BecomeASeller.jsx")) },
           { path: "/payment", lazy: page(() => import("./pages/Payment.jsx")) },
         ],

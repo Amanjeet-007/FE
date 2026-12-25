@@ -48,18 +48,18 @@ export default function StoreMap() {
       {/* =========================================================================
           TOP DIV: Stores Connected in Your Area (User Requested Architecture)
          ========================================================================= */}
-      <div className="bg-white dark:bg-[#131b2e] p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between shrink-0">
+      <div className="bg-white dark:bg-[#181B20] p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between shrink-0">
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Store size={12} className="text-[#991b1b]" /> Local Merchants
+              <Store size={12} className="text-[#D9532F]" /> Local Merchants
             </span>
             <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-500/20">
               Live Network
             </span>
           </div>
 
-          <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-baseline gap-2">
+          <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-baseline gap-2">
             <span>18+ Connected Stores</span>
             <span className="text-xs font-semibold text-slate-400">in Delhi NCR</span>
           </h3>
@@ -79,7 +79,7 @@ export default function StoreMap() {
                 onClick={() => setSelectedShop(shop)}
                 className={`w-full p-2 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold border-l-3 border-[#991b1b]"
+                    ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold border-l-3 border-[#D9532F]"
                     : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40"
                 }`}
               >

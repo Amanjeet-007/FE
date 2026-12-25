@@ -275,22 +275,22 @@ export default function Deskboard() {
   const displayStats = isDemo ? (analytics?.stats?.length ? analytics.stats : demoStats) : realStats;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Seller Studio Header */}
-        <div className="bg-[#0f172a] p-6 sm:p-8 rounded-3xl border border-slate-800 text-white shadow-xl mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-[#121417] p-6 sm:p-8 rounded-3xl border border-slate-800 text-white shadow-xl mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                <Store size={12} className="text-[#991b1b]" /> Verified Merchant
+                <Store size={12} className="text-[#D9532F]" /> Verified Merchant
               </span>
               <span className="text-xs text-slate-400">
                 {isDemo ? "Demo Sandbox Environment" : "Live MongoDB Account"}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black">
+            <h1 className="text-2xl sm:text-3xl font-bold">
               NEO Seller Studio
             </h1>
             <p className="text-xs text-slate-400 mt-1 max-w-lg">
@@ -301,7 +301,7 @@ export default function Deskboard() {
           <div className="shrink-0 flex items-center gap-3">
             <button
               onClick={openCreateModal}
-              className="px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus size={15} /> Publish New Product
             </button>
@@ -327,7 +327,7 @@ export default function Deskboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 min-h-11 pb-1 font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap border-b-2 ${
                   isSelected
-                    ? "border-[#991b1b] text-[#991b1b]"
+                    ? "border-[#D9532F] text-[#D9532F]"
                     : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white"
                 }`}
               >
@@ -363,19 +363,19 @@ export default function Deskboard() {
               {displayStats.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-white dark:bg-[#131b2e] rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 shadow-sm"
+                  className="bg-white dark:bg-[#181B20] rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 shadow-sm"
                 >
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     {item.label}
                   </p>
-                  <h3 className="text-2xl font-black mt-1 text-slate-900 dark:text-white">
+                  <h3 className="text-2xl font-bold mt-1 text-slate-900 dark:text-white">
                     {item.value}
                   </h3>
                   <div
                     className={`inline-flex items-center mt-2.5 px-2 py-0.5 rounded text-[10px] font-bold ${
                       item.positive
                         ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400"
-                        : "bg-rose-50 dark:bg-rose-950/40 text-rose-600"
+                        : "bg-orange-50 dark:bg-orange-950/30 text-rose-600"
                     }`}
                   >
                     {item.change}
@@ -386,14 +386,14 @@ export default function Deskboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Recent Orders Overview */}
-              <div className="lg:col-span-2 bg-white dark:bg-[#131b2e] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm">
+              <div className="lg:col-span-2 bg-white dark:bg-[#181B20] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Recent Customer Activity
                   </h3>
                   <button
                     onClick={() => setActiveTab("orders")}
-                    className="text-xs font-semibold text-[#991b1b] hover:underline"
+                    className="text-xs font-semibold text-[#D9532F] hover:underline"
                   >
                     View All Orders &rarr;
                   </button>
@@ -424,7 +424,7 @@ export default function Deskboard() {
                             <td className="py-3 font-medium">
                               {ord.shippingAddress?.fullName || ord.customer || "Customer"}
                             </td>
-                            <td className="py-3 font-black text-slate-900 dark:text-white">
+                            <td className="py-3 font-bold text-slate-900 dark:text-white">
                               {typeof ord.totalAmount === "number" ? `₹${ord.totalAmount}` : (ord.amount || "₹3,499")}
                             </td>
                             <td className="py-3">
@@ -441,7 +441,7 @@ export default function Deskboard() {
               </div>
 
               {/* Top Seller Highlights */}
-              <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
+              <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Top Performing Drops
                 </h3>
@@ -470,7 +470,7 @@ export default function Deskboard() {
                             Stock: {p.stock} • Sold: {p.soldCount || 0}
                           </p>
                         </div>
-                        <span className="text-xs font-black text-slate-900 dark:text-white">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white">
                           ₹{p.price}
                         </span>
                       </div>
@@ -491,20 +491,20 @@ export default function Deskboard() {
               </h2>
               <button
                 onClick={openCreateModal}
-                className="px-4 py-2 rounded-xl bg-[#991b1b] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-4 py-2 rounded-xl bg-[#D9532F] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Plus size={14} /> Add Product
               </button>
             </div>
 
             {products.length === 0 ? (
-              <div className="text-center py-16 bg-white dark:bg-[#131b2e] rounded-3xl p-8 border border-slate-200 dark:border-white/10">
+              <div className="text-center py-16 bg-white dark:bg-[#181B20] rounded-3xl p-8 border border-slate-200 dark:border-white/10">
                 <Package size={32} className="text-slate-400 mx-auto mb-2.5" />
                 <h3 className="font-bold text-sm">No listings created yet in database</h3>
                 <p className="text-xs text-slate-400 mt-1">Publish your first product to start making sales!</p>
                 <button
                   onClick={openCreateModal}
-                  className="mt-4 px-5 py-2 rounded-xl bg-[#991b1b] text-white text-xs font-bold"
+                  className="mt-4 px-5 py-2 rounded-xl bg-[#D9532F] text-white text-xs font-bold"
                 >
                   Create Product
                 </button>
@@ -514,7 +514,7 @@ export default function Deskboard() {
                 {products.map((prod) => (
                   <div
                     key={prod._id}
-                    className="bg-white dark:bg-[#131b2e] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-sm flex flex-col justify-between"
+                    className="bg-white dark:bg-[#181B20] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-sm flex flex-col justify-between"
                   >
                     <div className="relative aspect-square bg-slate-100 dark:bg-slate-800">
                       <img
@@ -542,7 +542,7 @@ export default function Deskboard() {
                           </span>
                         </div>
                         <h4 className="font-bold text-xs line-clamp-1">{prod.name}</h4>
-                        <p className="text-xs font-black text-slate-900 dark:text-white mt-1">₹{prod.price}</p>
+                        <p className="text-xs font-bold text-slate-900 dark:text-white mt-1">₹{prod.price}</p>
                       </div>
 
                       <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
@@ -556,7 +556,7 @@ export default function Deskboard() {
                         <div className="flex gap-1">
                           <button
                             onClick={() => openEditModal(prod)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#991b1b] cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#D9532F] cursor-pointer"
                             title="Edit listing"
                           >
                             <Edit size={15} />
@@ -580,7 +580,7 @@ export default function Deskboard() {
 
         {/* TAB 3: CUSTOMER ORDERS */}
         {activeTab === "orders" && (
-          <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Customer Orders Fulfillment ({sellerOrders.length})
             </h2>
@@ -624,7 +624,7 @@ export default function Deskboard() {
                             </p>
                           ))}
                         </td>
-                        <td className="py-3 font-black text-slate-900 dark:text-white">
+                        <td className="py-3 font-bold text-slate-900 dark:text-white">
                           ₹{ord.totalAmount}
                         </td>
                         <td className="py-3">
@@ -659,7 +659,7 @@ export default function Deskboard() {
         {/* ADD / EDIT PRODUCT MODAL */}
         {showProductModal && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-slate-200 dark:border-white/10 shadow-2xl my-8">
+            <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-slate-200 dark:border-white/10 shadow-2xl my-8">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   {editingProduct ? "Edit Product Listing" : "Publish New Product to Catalog"}
@@ -845,7 +845,7 @@ export default function Deskboard() {
                   <button
                     type="submit"
                     disabled={modalLoading}
-                    className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] cursor-pointer"
+                    className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#D9532F] hover:bg-[#B8431F] cursor-pointer"
                   >
                     {modalLoading ? "Saving..." : editingProduct ? "Update Product" : "Publish Product"}
                   </button>

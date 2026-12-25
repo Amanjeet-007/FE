@@ -23,7 +23,7 @@ export default function StorePreview({ url, onClose }) {
       aria-label="Store preview"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white dark:bg-[#0b0f19] rounded-3xl w-full max-w-[420px] max-h-full flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-white dark:bg-[#0F1115] rounded-3xl w-full max-w-[420px] max-h-full flex flex-col overflow-hidden shadow-2xl">
         <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-white/10">
           <span className="text-xs font-bold">Store preview <span className="font-normal text-slate-400">(as customers see it on a phone)</span></span>
           <div className="flex items-center gap-1">

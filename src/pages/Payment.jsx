@@ -53,7 +53,7 @@ export default function Payment() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -61,11 +61,11 @@ export default function Payment() {
           <div>
             <Link
               to="/profile"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0ea5e9] hover:underline mb-2"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0284C7] hover:underline mb-2"
             >
               <ArrowLeft size={14} /> Back to Profile
             </Link>
-            <h1 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
               <CreditCard className="text-[#d97706]" /> Payment Methods & Billing
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -75,7 +75,7 @@ export default function Payment() {
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#dc143c] to-[#d97706] text-white text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2.5 rounded-2xl bg-[#D9532F] hover:bg-[#B8431F] text-white text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer"
           >
             <Plus size={16} /> Add Method
           </button>
@@ -86,7 +86,7 @@ export default function Payment() {
           {methods.map((m) => (
             <div
               key={m.id}
-              className="p-5 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm flex items-center justify-between gap-4"
+              className="p-5 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4">
                 <span className="text-3xl">{m.icon}</span>
@@ -96,7 +96,7 @@ export default function Payment() {
                       {m.type}
                     </h3>
                     {m.isDefault && (
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500">
                         Default
                       </span>
                     )}
@@ -118,7 +118,7 @@ export default function Payment() {
                         }))
                       );
                     }}
-                    className="text-xs font-bold text-[#0ea5e9] hover:underline"
+                    className="text-xs font-bold text-[#0284C7] hover:underline"
                   >
                     Set as Default
                   </button>
@@ -145,7 +145,7 @@ export default function Payment() {
         {/* Add Modal */}
         {showAddModal && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl space-y-4">
+            <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl space-y-4">
               <h3 className="text-lg font-bold">Add Payment Method</h3>
               <form onSubmit={handleAddCard} className="space-y-3">
                 <div>
@@ -206,7 +206,7 @@ export default function Payment() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 text-xs font-bold text-white bg-[#dc143c] rounded-xl"
+                    className="px-5 py-2 text-xs font-bold text-white bg-[#D9532F] rounded-xl"
                   >
                     Save Card
                   </button>

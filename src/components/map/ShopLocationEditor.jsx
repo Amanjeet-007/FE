@@ -53,10 +53,10 @@ export default function ShopLocationEditor({ onSaved }) {
   if (loading) return <div className="h-96 skeleton rounded-3xl" />;
 
   return (
-    <section className="bg-white dark:bg-[#131b2e] rounded-3xl border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 space-y-4 max-w-3xl">
+    <section className="bg-white dark:bg-[#181B20] rounded-3xl border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 space-y-4 max-w-3xl">
       <div>
-        <h2 className="font-black text-lg flex items-center gap-2">
-          <MapPin size={18} className="text-[#dc143c]" /> Shop location
+        <h2 className="font-bold text-lg flex items-center gap-2">
+          <MapPin size={18} className="text-[#D9532F]" /> Shop location
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Buyers searching for your products see how far your shop is from them. Place the pin exactly at your shop
@@ -80,7 +80,7 @@ export default function ShopLocationEditor({ onSaved }) {
         <button
           onClick={handleSave}
           disabled={!dirty || saving}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
           {saved ? "Update location" : "Save location"}

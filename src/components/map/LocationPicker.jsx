@@ -12,7 +12,7 @@ const pinIcon = L.divIcon({
   iconSize: [32, 42],
   iconAnchor: [16, 42],
   html: `<svg width="32" height="42" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 0C7.2 0 0 7 0 15.7 0 27 16 42 16 42s16-15 16-26.3C32 7 24.8 0 16 0z" fill="#dc143c"/>
+    <path d="M16 0C7.2 0 0 7 0 15.7 0 27 16 42 16 42s16-15 16-26.3C32 7 24.8 0 16 0z" fill="#D9532F"/>
     <circle cx="16" cy="15.5" r="6" fill="#fff"/></svg>`,
 });
 
@@ -145,14 +145,14 @@ export default function LocationPicker({ value, onChange, height = 320 }) {
           disabled={busy}
           title="Use my current location"
           aria-label="Use my current location"
-          className="px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#dc143c] cursor-pointer disabled:opacity-50"
+          className="px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#D9532F] cursor-pointer disabled:opacity-50"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <LocateFixed size={16} />}
         </button>
       </form>
 
       {results.length > 0 && (
-        <ul className="rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden bg-white dark:bg-[#131b2e]">
+        <ul className="rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden bg-white dark:bg-[#181B20]">
           {results.map((p) => (
             <li key={`${p.lat},${p.lng}`}>
               <button
@@ -160,7 +160,7 @@ export default function LocationPicker({ value, onChange, height = 320 }) {
                 onClick={() => choose(p)}
                 className="w-full text-left px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 flex gap-2 cursor-pointer"
               >
-                <MapPin size={14} className="shrink-0 mt-0.5 text-[#dc143c]" />
+                <MapPin size={14} className="shrink-0 mt-0.5 text-[#D9532F]" />
                 <span className="line-clamp-2">{p.label}</span>
               </button>
             </li>

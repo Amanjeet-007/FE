@@ -3,6 +3,7 @@ import { Store, Copy, ExternalLink, Eye, ImagePlus, Trash2, Loader2, Save, Messa
 import { getMyStore, updateMyStore, uploadStoreLogo, removeStoreLogo } from "../../Api/store";
 import { toast } from "../ui/toast";
 import StorePreview from "./StorePreview";
+import StoreDesign from "./StoreDesign";
 import { STORE_UPDATED } from "./StoreLinkCard";
 
 const MAX_LOGO = 3 * 1000 * 1000;
@@ -104,9 +105,9 @@ export default function StoreSettings() {
   const field = "w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700";
 
   return (
-    <section className="bg-white dark:bg-[#131b2e] rounded-3xl border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 space-y-6 max-w-3xl">
+    <section className="bg-white dark:bg-[#181B20] rounded-3xl border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 space-y-6 max-w-3xl">
       <div>
-        <h2 className="font-black text-lg flex items-center gap-2"><Store size={18} className="text-[#dc143c]" /> My Store page</h2>
+        <h2 className="font-bold text-lg flex items-center gap-2"><Store size={18} className="text-[#D9532F]" /> My Store page</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
           Share one link with your customers. They see only your products and can search, add to bag and order.
           Payment, delivery and order tracking are handled by NEO.
@@ -178,7 +179,7 @@ export default function StoreSettings() {
           </span>
         </label>
         <label className="flex items-start gap-3 cursor-pointer">
-          <input type="checkbox" checked={draft.storeEnabled} onChange={(e) => set({ storeEnabled: e.target.checked })} className="mt-1 w-4 h-4 accent-[#991b1b]" />
+          <input type="checkbox" checked={draft.storeEnabled} onChange={(e) => set({ storeEnabled: e.target.checked })} className="mt-1 w-4 h-4 accent-[#D9532F]" />
           <span className="text-xs">
             <span className="font-bold">Store is public</span>
             <span className="block text-slate-500 dark:text-slate-400">Turn off to hide the page; the link will show “not available”.</span>
@@ -187,7 +188,7 @@ export default function StoreSettings() {
       </div>
 
       <div className={`rounded-2xl border p-4 space-y-2 ${saved.plan.active ? "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-950/20" : "border-slate-200 dark:border-white/10"}`}>
-        <p className="text-xs font-black flex items-center gap-1.5">
+        <p className="text-xs font-bold flex items-center gap-1.5">
           <Crown size={14} className="text-amber-500" /> Orders on WhatsApp
           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${saved.plan.active ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700"}`}>
             {saved.plan.active ? "Paid plan active" : "Paid plan"}
@@ -221,9 +222,10 @@ export default function StoreSettings() {
       {error && <p className="text-xs text-rose-500" role="alert">{error}</p>}
       {preview && <StorePreview url={link} onClose={() => setPreview(false)} />}
 
-      <button onClick={save} disabled={!dirty || !slugOk || saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+      <button onClick={save} disabled={!dirty || !slugOk || saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
         {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Save changes
       </button>
+      <div className="pt-6 mt-2 border-t border-slate-200 dark:border-white/10"><StoreDesign /></div>
     </section>
   );
 }

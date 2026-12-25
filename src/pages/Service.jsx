@@ -1,159 +1,108 @@
-import { useState } from "react";
-import { Phone, Mail, MessageSquare, ShieldCheck, Truck, RefreshCcw, HelpCircle, Send, CheckCircle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Search, MapPin, RotateCcw, CreditCard, Store, MessageCircle, Phone, Mail, ChevronRight } from "lucide-react";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-import { Link } from "react-router-dom";
+import { SupportScene } from "../components/ui/Illustrations";
+
+const SUPPORT_EMAIL = "support@neoshop.com";
+const SUPPORT_PHONE = "+911800100200";
+const WHATSAPP = "https://wa.me/919876543210?text=Hi%20NEO%20Support";
+
+const TOPICS = [
+  { icon: MapPin, title: "Order & Delivery Tracking", desc: "Track order status & timeline", to: "/track", words: "order delivery tracking track shipped status" },
+  { icon: RotateCcw, title: "Refunds & Returns", desc: "Initiate return or check refund", to: "/track", words: "refund return exchange replace money back" },
+  { icon: CreditCard, title: "Payments & UPI Help", desc: "Failed payments & billing", to: "/payment", words: "payment upi card billing failed cod" },
+  { icon: Store, title: "Merchant & Seller Support", desc: "Seller onboarding & tools", to: "/request", words: "seller merchant sell shop store onboarding" },
+];
+
+const FIELD = "w-full px-3.5 rounded-lg bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/15 text-base sm:text-sm text-[#121417] dark:text-white placeholder:text-[#9CA3AF] focus:border-[#D9532F] focus:outline-none focus:ring-2 focus:ring-[#D9532F]/15";
 
 export default function CustomerService() {
-  const [submitted, setSubmitted] = useState(false);
+  const [query, setQuery] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
+  const topics = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return TOPICS;
+    return TOPICS.filter((t) => `${t.title} ${t.desc} ${t.words}`.toLowerCase().includes(q));
+  }, [query]);
+
+  // There is no ticket server yet: the message opens the shopper's own mail app, ready to send.
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", message: "" });
-    }, 4000);
+    const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("NEOSHOP support request")}&body=${encodeURIComponent(body)}`;
   };
 
-  const contactOptions = [
-    {
-      icon: <MessageSquare size={24} className="text-[#0ea5e9]" />,
-      title: "Live Concierge Chat",
-      desc: "Average response: under 2 mins",
-      action: "Start Chat",
-      href: "https://wa.me/919876543210?text=Hi%20NEO%20Support",
-    },
-    {
-      icon: <Mail size={24} className="text-[#dc143c]" />,
-      title: "Email Resolution",
-      desc: "support@neoshop.com",
-      action: "Send Email",
-      href: "mailto:support@neoshop.com",
-    },
-    {
-      icon: <Phone size={24} className="text-[#d97706]" />,
-      title: "Priority Helpline",
-      desc: "+91 1800 100 200 (Toll Free)",
-      action: "Call Now",
-      href: "tel:+911800100200",
-    },
-  ];
+  const contact = "min-h-11 px-4 inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#181B20] text-sm font-medium hover:border-[#D9532F] hover:text-[#D9532F]";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-[#121417] dark:text-white transition-colors duration-200">
       <Navbar />
 
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#0b0f19] via-[#131b2e] to-[#1e1b4b] text-white py-16 px-6 text-center border-b border-white/10">
-        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-rose-500/20 text-[#dc143c] border border-rose-500/30">
-          24/7 Dedicated Support
-        </span>
-        <h1 className="text-3xl md:text-5xl font-black mt-3 mb-2">How can we assist you?</h1>
-        <p className="text-slate-300 max-w-xl mx-auto text-xs sm:text-sm">
-          Experience concierge assistance. Whether you are tracking an order or inquiring about seller partnerships, we are here for you.
-        </p>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 pb-20">
-        {/* Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {contactOptions.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white dark:bg-[#131b2e] p-6 rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/10 transition-all hover:-translate-y-1"
-            >
-              <div className="mb-4 bg-slate-100 dark:bg-slate-800 w-fit p-3 rounded-2xl">
-                {item.icon}
-              </div>
-              <h3 className="text-lg font-bold mb-1 text-slate-900 dark:text-white">{item.title}</h3>
-              <p className="text-slate-400 text-xs mb-4">{item.desc}</p>
-              <a
-                href={item.href}
-                className="text-xs font-black text-[#dc143c] hover:underline flex items-center gap-1"
-              >
-                {item.action} &rarr;
-              </a>
+      <section className="bg-[#FBEDE6] dark:bg-[#181B20]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex items-center justify-between gap-6">
+          <div className="w-full max-w-xl">
+            <h1 className="text-3xl font-bold">How can we assist you?</h1>
+            <div className="relative mt-4">
+              <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7280]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search help topics"
+                placeholder="Search topics, orders, refunds..."
+                className={`${FIELD} h-12 pl-10`}
+              />
             </div>
-          ))}
+          </div>
+          <SupportScene className="hidden md:block w-60 shrink-0" />
         </div>
+      </section>
 
-        {/* Quick Help & Direct Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div>
-            <h2 className="text-2xl font-black mb-6">Self-Service Topics</h2>
-            <div className="space-y-3">
-              {[
-                { icon: <Truck size={20} className="text-[#0ea5e9]" />, label: "Track Your Active Order", path: "/track" },
-                { icon: <RefreshCcw size={20} className="text-[#d97706]" />, label: "Returns, Refunds & Exchanges", path: "/track" },
-                { icon: <ShieldCheck size={20} className="text-[#dc143c]" />, label: "100% Genuine Buyer Protection", path: "/store" },
-                { icon: <HelpCircle size={20} className="text-emerald-500" />, label: "Become a Registered Seller", path: "/request" },
-              ].map((topic, i) => (
-                <Link
-                  key={i}
-                  to={topic.path}
-                  className="flex items-center justify-between p-4 bg-white dark:bg-[#131b2e] rounded-2xl border border-slate-200/80 dark:border-white/10 hover:border-[#dc143c] transition-all group"
-                >
-                  <div className="flex items-center gap-3">
-                    {topic.icon}
-                    <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200">
-                      {topic.label}
-                    </span>
-                  </div>
-                  <span className="text-slate-400 group-hover:translate-x-1 transition-transform">›</span>
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-24 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
+          <h2 className="text-xl font-semibold mb-4">Self-Service Topics</h2>
+          {topics.length ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {topics.map(({ icon: Icon, title, desc, to }) => (
+                <Link key={title} to={to} className="group min-h-20 p-4 rounded-xl bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/10 hover:border-[#D9532F] flex items-center gap-3.5 transition-colors">
+                  <Icon size={26} className="text-[#D9532F] shrink-0" strokeWidth={1.6} />
+                  <span className="grow min-w-0">
+                    <span className="block text-sm font-semibold">{title}</span>
+                    <span className="block text-xs text-[#6B7280]">{desc}</span>
+                  </span>
+                  <ChevronRight size={18} className="text-[#9CA3AF] group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               ))}
             </div>
-          </div>
+          ) : (
+            <p className="p-4 rounded-xl bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/10 text-sm text-[#6B7280]">
+              No topics match “{query}”. Send us a message and we will help.
+            </p>
+          )}
 
-          {/* Contact Form */}
-          <div className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80 dark:border-white/10">
-            <h3 className="text-xl font-bold mb-4">Send Direct Inquiry</h3>
-            {submitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-center space-y-2">
-                <CheckCircle size={32} className="mx-auto text-emerald-500" />
-                <h4 className="font-bold text-sm">Message Sent Successfully!</h4>
-                <p className="text-xs">Our concierge team will respond to your email within 2 hours.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Your Full Name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Your Email Address"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-                  required
-                />
-                <textarea
-                  placeholder="How can our support team assist you today?"
-                  rows={3}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-[#dc143c] to-[#d97706] text-white py-3.5 rounded-xl font-bold text-xs shadow-lg shadow-rose-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Send size={14} /> Submit Support Ticket
-                </button>
-              </form>
-            )}
+          <div className="mt-6 pt-6 border-t border-[#E5E7EB] dark:border-white/10 flex flex-wrap gap-3">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={contact}><MessageCircle size={17} className="text-[#10B981]" /> Chat on WhatsApp</a>
+            <a href={`tel:${SUPPORT_PHONE}`} className={contact}><Phone size={17} className="text-[#D9532F]" /> Call 1800 100 200</a>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={contact}><Mail size={17} className="text-[#D9532F]" /> {SUPPORT_EMAIL}</a>
           </div>
         </div>
-      </div>
+
+        <section className="self-start p-5 rounded-xl bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/10" aria-labelledby="msg-h">
+          <h2 id="msg-h" className="text-lg font-semibold mb-4">Send us a message</h2>
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <input type="text" aria-label="Name" placeholder="Name" autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={`${FIELD} h-11`} required />
+            <input type="email" aria-label="Email Address" placeholder="Email Address" autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={`${FIELD} h-11`} required />
+            <textarea aria-label="Message" placeholder="Message" rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${FIELD} py-3`} required />
+            <button type="submit" className="w-full min-h-11 rounded-lg bg-[#D9532F] hover:bg-[#B8431F] text-white text-sm font-medium cursor-pointer">
+              Send Message
+            </button>
+            <p className="text-[11px] text-[#6B7280]">This opens your email app with the message filled in.</p>
+          </form>
+        </section>
+      </main>
 
       <Footer />
     </div>

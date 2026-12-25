@@ -6,7 +6,7 @@ import { ProductGridSkeleton } from "../ui/Skeletons";
 // Shared grid: cards fade in as they mount; skeletons are appended while loading.
 export default function ProductGrid({ products, loading = false, skeletonCount = 8, onWishlistChange, showDistance = false }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6" aria-busy={loading}>
+    <div data-slot="store-grid" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6" aria-busy={loading}>
       {products.map((product, index) => (
         <motion.div
           key={product._id}

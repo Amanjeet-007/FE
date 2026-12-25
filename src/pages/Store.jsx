@@ -45,24 +45,24 @@ export default function Store() {
   const resetFilters = () => setSearchParams({}, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] text-slate-900 dark:text-white">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-6 p-6 sm:p-10 rounded-[2rem] bg-gradient-to-r from-[#dc143c] via-[#d97706] to-[#0ea5e9] text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mb-6 p-5 sm:p-10 rounded-2xl bg-[#121417] text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-black">NEO Marketplace Catalog</h1>
+            <h1 className="text-3xl sm:text-4xl font-bold">NEO Marketplace Catalog</h1>
             <p className="text-xs sm:text-sm text-slate-100 mt-1 max-w-md">
               Discover artisan drops, high-performance tech, and luxury timepieces.
             </p>
           </div>
-          <span className="self-start md:self-auto text-xs font-bold bg-white/20 backdrop-blur-md px-4 py-2 rounded-2xl" aria-live="polite">
+          <span className="self-start md:self-auto text-xs font-bold bg-[#D9532F] px-4 py-2 rounded-full" aria-live="polite">
             {list.page > 0 ? `${list.total} items listed` : "Loading..."}
           </span>
         </div>
 
         {/* Sticks under the navbar on larger screens; phones lack the height for it */}
-        <div className="md:sticky md:top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-4 py-3 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white/95 dark:bg-[#131b2e]/95 backdrop-blur-md sm:rounded-3xl border-y sm:border border-slate-200/80 dark:border-white/10 shadow-sm">
+        <div className="md:sticky md:top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-4 py-3 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white/95 dark:bg-[#181B20]/95 backdrop-blur-md sm:rounded-3xl border-y sm:border border-slate-200/80 dark:border-white/10 shadow-sm">
           <div className="flex items-center gap-1 swipe-x">
             {CATEGORIES.map((name) => (
               <button
@@ -70,11 +70,11 @@ export default function Store() {
                 onClick={() => setFilter("category", name)}
                 aria-pressed={category === name}
                 className={`relative px-4 min-h-10 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
-                  category === name ? "text-white" : "text-slate-600 dark:text-slate-300 hover:text-[#991b1b]"
+                  category === name ? "text-white" : "text-slate-600 dark:text-slate-300 hover:text-[#D9532F]"
                 }`}
               >
                 {category === name && (
-                  <motion.span layoutId="category-pill" className="absolute inset-0 rounded-2xl bg-[#dc143c]" />
+                  <motion.span layoutId="category-pill" className="absolute inset-0 rounded-2xl bg-[#D9532F]" />
                 )}
                 <span className="relative">{name}</span>
               </button>
@@ -102,13 +102,13 @@ export default function Store() {
                 type="checkbox"
                 checked={inStock}
                 onChange={(e) => setFilter("inStock", e.target.checked ? "true" : "")}
-                className="w-4 h-4 accent-[#dc143c]"
+                className="w-4 h-4 accent-[#D9532F]"
               />
               In stock
             </label>
 
             {hasFilters && (
-              <button onClick={resetFilters} className="min-h-10 px-2 text-xs font-bold text-[#991b1b] underline cursor-pointer">
+              <button onClick={resetFilters} className="min-h-10 px-2 text-xs font-bold text-[#D9532F] underline cursor-pointer">
                 Clear
               </button>
             )}
@@ -117,11 +117,11 @@ export default function Store() {
 
         <InfiniteProductList
           list={list}
-          emptyTitle="No matching products found"
-          emptyMessage="Try changing the category or price filters."
+          emptyTitle="No products found"
+          emptyMessage="No products match your filters. Try clearing or expanding your search."
           emptyActions={
-            <button onClick={resetFilters} className="px-5 py-2.5 rounded-xl bg-[#0ea5e9] text-white text-xs font-bold">
-              Reset Filters
+            <button onClick={resetFilters} className="px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-xs font-bold">
+              Clear Filters
             </button>
           }
         />

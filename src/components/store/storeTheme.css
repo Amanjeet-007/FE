@@ -1,0 +1,49 @@
+/*
+  Per-store theme. Applies ONLY inside a store that has a custom design ([data-store-theme]).
+  :where() keeps specificity at zero so a seller's own CSS (scoped to the same attribute) always wins,
+  while still beating the default utility classes. Variables are filled with defaults in storeTheme.js.
+*/
+:where([data-store-theme]) {
+  background: var(--store-bg);
+  color: var(--store-text);
+  font-family: var(--store-font);
+}
+:where([data-store-theme] [data-slot="store-header"]) {
+  background: var(--store-surface);
+  border-color: var(--store-border);
+}
+:where([data-store-theme] [data-slot="store-logo"]) {
+  border-radius: var(--store-radius);
+}
+:where([data-store-theme] div[data-slot="store-logo"]) {
+  background: var(--store-brand);
+  color: var(--store-on-brand);
+}
+:where([data-store-theme] [data-slot="store-name"]) { color: var(--store-text); }
+:where([data-store-theme] [data-slot="store-tagline"]) { color: var(--store-muted); }
+:where([data-store-theme] [data-slot="store-search"] input),
+:where([data-store-theme] [data-slot="store-sort"]) {
+  background: var(--store-surface);
+  border-color: var(--store-border);
+  color: var(--store-text);
+  border-radius: var(--store-radius);
+}
+:where([data-store-theme] [data-slot="product-card"]) {
+  background: var(--store-surface);
+  border-color: var(--store-border);
+  border-radius: var(--store-radius);
+}
+:where([data-store-theme] [data-slot="product-name"]),
+:where([data-store-theme] [data-slot="product-price"] span:first-child) { color: var(--store-text); }
+:where([data-store-theme] [data-slot="add-to-bag"]:not(:disabled)) {
+  background: var(--store-brand);
+  border-color: var(--store-brand);
+  color: var(--store-on-brand);
+  border-radius: var(--store-radius);
+}
+:where([data-store-theme] [data-slot="powered-by"]) { color: var(--store-muted); }
+@media (min-width: 768px) {
+  :where([data-store-theme] [data-slot="store-grid"]) {
+    grid-template-columns: repeat(var(--store-columns), minmax(0, 1fr));
+  }
+}

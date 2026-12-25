@@ -25,4 +25,5 @@ const push = (type, message, { action, duration = 3000 } = {}) => {
 export const toast = {
   success: (message, options) => push("success", message, options),
   error: (message, options) => push("error", message, options),
+  info: (message, options) => push("info", message, options),
 };

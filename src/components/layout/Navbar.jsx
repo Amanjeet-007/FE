@@ -32,6 +32,7 @@ export default function Navbar() {
   const { getSession, removeSession } = useSession();
   const user = getSession();
   const isSeller = user?.role === "seller";
+  const isAdmin = user?.role === "admin";
 
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
@@ -57,7 +58,7 @@ export default function Navbar() {
     <>
 
       {/* 2. Top Utility Announcement Strip (Solid Clean Color, No Linear Gradient) */}
-      <div className="hidden sm:block bg-[#0f172a] text-slate-300 text-[11px] font-semibold py-1 px-4 border-b border-slate-800">
+      <div className="hidden sm:block bg-[#121417] text-slate-300 text-[11px] font-semibold py-1 px-4 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-white font-bold">NEO Marketplace</span>
@@ -85,7 +86,7 @@ export default function Navbar() {
       </div>
 
       {/* 3. Main Sticky Navbar */}
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/95 dark:bg-[#0b0f19]/95 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-200">
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/95 dark:bg-[#0F1115]/95 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo (Single solid color) */}
           <div className="shrink-0">
@@ -98,30 +99,37 @@ export default function Navbar() {
           <div className="flex items-center gap-0.5 sm:gap-4 ml-auto md:ml-0">
             <Link
               to="/store"
-              className="hidden lg:inline text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b] transition-colors"
+              className="hidden lg:inline text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#D9532F] transition-colors"
             >
               Catalog
             </Link>
 
             <Link
               to="/track"
-              className="hidden lg:flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b] transition-colors"
+              className="hidden lg:flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#D9532F] transition-colors"
             >
               <Package size={15} /> Track Order
             </Link>
 
             {/* Seller Hub CTA: ONLY IF NOT ALREADY A SELLER */}
-            {isSeller ? (
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#121417] dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:bg-[#D9532F] dark:hover:bg-[#D9532F] dark:hover:text-white transition-all"
+              >
+                <Store size={14} /> Admin
+              </Link>
+            ) : isSeller ? (
               <Link
                 to="/deskboard"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:bg-[#991b1b] dark:hover:bg-[#991b1b] dark:hover:text-white transition-all"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:bg-[#D9532F] dark:hover:bg-[#D9532F] dark:hover:text-white transition-all"
               >
                 <Store size={14} /> Seller Studio
               </Link>
             ) : (
               <Link
                 to="/request"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#991b1b] hover:text-[#991b1b] text-xs font-bold transition-all"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#D9532F] hover:text-[#D9532F] text-xs font-bold transition-all"
               >
                 <Store size={14} /> Sell on NEO
               </Link>
@@ -140,7 +148,7 @@ export default function Navbar() {
             <Link
               to="/wishlist"
               aria-label="Saved items"
-              className="hidden sm:flex relative w-10 h-10 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              className="hidden sm:flex relative w-10 h-10 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#D9532F] hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors"
               title="Saved items"
             >
               <Heart size={19} />
@@ -149,7 +157,7 @@ export default function Navbar() {
                   key={wishlistCount}
                   initial={{ scale: 1.6 }}
                   animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-[#991b1b] text-white text-[10px] font-black rounded-full flex items-center justify-center"
+                  className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-[#D9532F] text-white text-[10px] font-bold rounded-full flex items-center justify-center"
                 >
                   {wishlistCount}
                 </motion.span>
@@ -160,7 +168,7 @@ export default function Navbar() {
             <Link
               to="/cart"
               aria-label="Shopping bag"
-              className="relative w-10 h-10 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#991b1b] hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              className="relative w-10 h-10 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-[#D9532F] hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors"
               title="Shopping Cart"
             >
               <ShoppingCart size={19} />
@@ -169,7 +177,7 @@ export default function Navbar() {
                   key={cartCount}
                   initial={{ scale: 1.6 }}
                   animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-[#991b1b] text-white text-[10px] font-black rounded-full flex items-center justify-center"
+                  className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-[#D9532F] text-white text-[10px] font-bold rounded-full flex items-center justify-center"
                 >
                   {cartCount}
                 </motion.span>
@@ -183,9 +191,9 @@ export default function Navbar() {
                   onClick={() => setUserDropdown(!userDropdown)}
                   aria-label="Account menu"
                   aria-expanded={userDropdown}
-                  className="flex items-center gap-1 min-h-10 px-1 rounded-2xl hover:ring-2 hover:ring-[#991b1b]/30 transition-all cursor-pointer"
+                  className="flex items-center gap-1 min-h-10 px-1 rounded-2xl hover:ring-2 hover:ring-[#D9532F]/30 transition-all cursor-pointer"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-[#991b1b] text-white font-bold text-xs flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#D9532F] text-white font-bold text-xs flex items-center justify-center">
                     {user.name ? user.name.charAt(0).toUpperCase() : "U"}
                   </div>
                   <ChevronDown size={14} className="text-slate-500" />
@@ -201,7 +209,7 @@ export default function Navbar() {
                     transition={{ duration: 0.15 }}
                     onMouseLeave={() => setUserDropdown(false)}
                     onKeyDown={(e) => e.key === "Escape" && setUserDropdown(false)}
-                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#131b2e] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 py-2 z-50 origin-top-right"
+                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#181B20] rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 py-2 z-50 origin-top-right"
                   >
                     <div className="px-4 py-2 border-b border-slate-100 dark:border-white/5">
                       <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -266,7 +274,7 @@ export default function Navbar() {
                     <div className="border-t border-slate-100 dark:border-white/5 mt-1 pt-1">
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-left cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-rose-600 hover:bg-orange-50 dark:hover:bg-orange-950/30 text-left cursor-pointer"
                       >
                         <LogOut size={14} /> Log Out
                       </button>
@@ -278,7 +286,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/auth"
-                className="px-4 min-h-10 inline-flex items-center rounded-xl text-xs font-bold text-white bg-[#991b1b] hover:bg-[#7f1d1d] shadow-sm transition-all"
+                className="px-4 min-h-10 inline-flex items-center rounded-xl text-xs font-bold text-white bg-[#D9532F] hover:bg-[#B8431F] shadow-sm transition-all"
               >
                 Sign In
               </Link>
@@ -291,10 +299,10 @@ export default function Navbar() {
       {/* Dual API Switcher Modal */}
       {apiModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl animate-in zoom-in-95">
+          <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl animate-in zoom-in-95">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Server className="text-[#991b1b]" size={18} />
+                <Server className="text-[#D9532F]" size={18} />
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   Dual-Way API Switcher
                 </h3>
@@ -316,7 +324,7 @@ export default function Navbar() {
                 onClick={() => setApiMode("auto")}
                 className={`w-full p-3 rounded-2xl border text-left flex items-start justify-between transition-all ${
                   currentApiMode === "auto"
-                    ? "border-[#991b1b] bg-rose-50/50 dark:bg-rose-950/30"
+                    ? "border-[#D9532F] bg-orange-50/50 dark:bg-orange-950/30"
                     : "border-slate-200 dark:border-slate-700"
                 }`}
               >
@@ -328,14 +336,14 @@ export default function Navbar() {
                     Localhost on local browser, Render on cloud domains.
                   </p>
                 </div>
-                {currentApiMode === "auto" && <span className="text-[10px] font-bold text-[#991b1b]">ACTIVE</span>}
+                {currentApiMode === "auto" && <span className="text-[10px] font-bold text-[#D9532F]">ACTIVE</span>}
               </button>
 
               <button
                 onClick={() => setApiMode("local")}
                 className={`w-full p-3 rounded-2xl border text-left flex items-start justify-between transition-all ${
                   currentApiMode === "local"
-                    ? "border-[#991b1b] bg-rose-50/50 dark:bg-rose-950/30"
+                    ? "border-[#D9532F] bg-orange-50/50 dark:bg-orange-950/30"
                     : "border-slate-200 dark:border-slate-700"
                 }`}
               >
@@ -347,14 +355,14 @@ export default function Navbar() {
                     {DEV_API_URL}
                   </p>
                 </div>
-                {currentApiMode === "local" && <span className="text-[10px] font-bold text-[#991b1b]">ACTIVE</span>}
+                {currentApiMode === "local" && <span className="text-[10px] font-bold text-[#D9532F]">ACTIVE</span>}
               </button>
 
               <button
                 onClick={() => setApiMode("deployed")}
                 className={`w-full p-3 rounded-2xl border text-left flex items-start justify-between transition-all ${
                   currentApiMode === "deployed"
-                    ? "border-[#991b1b] bg-rose-50/50 dark:bg-rose-950/30"
+                    ? "border-[#D9532F] bg-orange-50/50 dark:bg-orange-950/30"
                     : "border-slate-200 dark:border-slate-700"
                 }`}
               >
@@ -366,7 +374,7 @@ export default function Navbar() {
                     {PROD_API_URL}
                   </p>
                 </div>
-                {currentApiMode === "deployed" && <span className="text-[10px] font-bold text-[#991b1b]">ACTIVE</span>}
+                {currentApiMode === "deployed" && <span className="text-[10px] font-bold text-[#D9532F]">ACTIVE</span>}
               </button>
             </div>
 

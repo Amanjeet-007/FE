@@ -10,7 +10,7 @@ const FIELDS = [
 
 export default function AddressForm({ id, value, onChange, onSubmit }) {
   return (
-    <form id={id} onSubmit={onSubmit} className="p-5 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm">
+    <form id={id} onSubmit={onSubmit} className="p-5 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm">
       <h2 className="text-base font-bold mb-3">Delivery address</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {FIELDS.map(({ name, label, wide, ...input }) => (
@@ -22,7 +22,7 @@ export default function AddressForm({ id, value, onChange, onSubmit }) {
               required
               value={value[name]}
               onChange={(e) => onChange({ ...value, [name]: e.target.value })}
-              className="mt-1 w-full px-3 py-2 text-base sm:text-xs font-medium rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:border-[#991b1b] focus:outline-none user-invalid:border-rose-500"
+              className="mt-1 w-full px-3 py-2 text-base sm:text-xs font-medium rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:border-[#D9532F] focus:outline-none user-invalid:border-rose-500"
             />
           </label>
         ))}

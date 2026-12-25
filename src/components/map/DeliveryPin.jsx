@@ -8,7 +8,7 @@ const LocationPicker = lazy(() => import("./LocationPicker"));
 export default function DeliveryPin({ value, onChange }) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="p-5 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm">
+    <section className="p-5 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -16,7 +16,7 @@ export default function DeliveryPin({ value, onChange }) {
         className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
       >
         <span className="flex items-center gap-2 min-w-0">
-          <MapPin size={16} className="text-[#dc143c] shrink-0" />
+          <MapPin size={16} className="text-[#D9532F] shrink-0" />
           <span className="min-w-0">
             <span className="block text-base font-bold">Pin delivery spot on map</span>
             <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate">

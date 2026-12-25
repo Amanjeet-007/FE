@@ -3,7 +3,7 @@ import { memo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import { ShoppingCart, Star, Heart, Check, MapPin } from "lucide-react";
+import { ShoppingBag, Star, Heart, Check, MapPin } from "lucide-react";
 import { addToCart } from "../../Api/cart";
 import { toggleWishlist } from "../../Api/wishlist";
 import useSession from "../../hooks/useSession";
@@ -76,9 +76,12 @@ function ProductCard({ product, onWishlistChange = null, showDistance = false })
     }
   };
 
+  const money = (n) => "₹" + Number(n).toLocaleString("en-IN");
+  const ctaLabel = soldOut ? "Sold Out" : cartSuccess ? "Added to Bag" : "Add to Bag";
+
   return (
-    <article className="group relative flex flex-col w-full bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 rounded-3xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-      <div className={`relative aspect-square w-full overflow-hidden ${imageLoaded ? "bg-slate-100 dark:bg-slate-800" : "skeleton"}`}>
+    <article data-slot="product-card" className="group relative flex flex-col w-full bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+      <div data-slot="product-image" className={`relative aspect-square w-full overflow-hidden ${imageLoaded ? "bg-[#F3F4F6] dark:bg-slate-800" : "skeleton"}`}>
         <Link to={`/productDetails/${product._id}`} className="block w-full h-full" tabIndex={-1} aria-hidden="true">
           <img
             src={sizedImage(imageUrl, 500)}
@@ -92,98 +95,99 @@ function ProductCard({ product, onWishlistChange = null, showDistance = false })
               if (e.currentTarget.src !== FALLBACK) e.currentTarget.src = FALLBACK;
               setImageLoaded(true);
             }}
-            className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ${soldOut ? "grayscale opacity-70" : ""} ${imageLoaded ? "" : "opacity-0"}`}
           />
         </Link>
 
-        <div className="absolute top-3 left-3 flex flex-col items-start gap-1 pointer-events-none">
-          {discountPercent > 0 && (
-            <span className="px-2 py-0.5 rounded-lg bg-[#991b1b] text-white text-[10px] font-bold">-{discountPercent}% OFF</span>
+        <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 pointer-events-none">
+          {soldOut ? (
+            <span className="px-2 py-1 rounded-md bg-[#E5E7EB] text-[#6B7280] text-[10px] font-bold">Sold Out</span>
+          ) : (
+            discountPercent > 0 && (
+              <span className="px-2 py-1 rounded-md bg-[#D9532F] text-white text-[10px] font-bold">-{discountPercent}% OFF</span>
+            )
           )}
-          {product.isFeatured && (
-            <span className="px-2 py-0.5 rounded-lg bg-[#0f172a] text-white text-[9px] font-bold uppercase">Featured</span>
+          {product.isFeatured && !soldOut && (
+            <span className="px-2 py-1 rounded-md bg-[#121417] text-white text-[10px] font-bold uppercase">Featured</span>
           )}
         </div>
 
         <motion.button
-          whileTap={{ scale: 0.8 }}
+          data-slot="add-to-bag"
+          whileTap={{ scale: 0.85 }}
           onClick={handleToggleWishlist}
           disabled={savingWishlist}
           aria-pressed={inWishlist}
           aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-          className={`absolute top-2.5 right-2.5 w-10 h-10 flex items-center justify-center rounded-xl backdrop-blur-md shadow-sm cursor-pointer ${
-            inWishlist
-              ? "bg-[#991b1b] text-white"
-              : "bg-white/90 dark:bg-[#0b0f19]/80 text-slate-700 dark:text-slate-200 hover:text-[#991b1b]"
+          className={`absolute top-2 right-2 w-10 h-10 flex items-center justify-center rounded-full shadow-sm cursor-pointer ${
+            inWishlist ? "bg-[#D9532F] text-white" : "bg-white text-[#121417] hover:text-[#D9532F]"
           }`}
         >
-          <Heart size={15} fill={inWishlist ? "currentColor" : "none"} />
+          <Heart size={16} fill={inWishlist ? "currentColor" : "none"} />
         </motion.button>
 
-        {product.rating > 0 && (
-          <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-bold flex items-center gap-1 pointer-events-none">
-            <Star size={11} className="text-[#b45309] fill-[#b45309]" />
-            <span>{Number(product.rating).toFixed(1)}</span>
+        {(product.rating > 0 || distanceLabel) && (
+          <div className="absolute bottom-2 left-2 right-2 flex flex-col items-start gap-1 pointer-events-none">
+            {product.rating > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-white/95 text-[#121417] text-[11px] font-semibold flex items-center gap-1 shadow-sm">
+                <Star size={11} className="text-[#F59E0B] fill-[#F59E0B]" />
+                {Number(product.rating).toFixed(1)}
+                {product.numReviews > 0 && <span className="font-normal text-[#6B7280]">({product.numReviews})</span>}
+              </span>
+            )}
+            {distanceLabel && (
+              <span
+                className="max-w-full px-2 py-0.5 rounded-full bg-white/95 text-[#121417] text-[11px] font-medium flex items-center gap-1 shadow-sm"
+                title={product.shop?.name ? `${product.shop.name}, about ${distanceLabel} away (straight line)` : undefined}
+              >
+                <MapPin size={11} className="shrink-0 text-[#0284C7]" />
+                <span className="truncate">
+                  ~{distanceLabel} away{product.shop?.name ? ` • ${product.shop.name}` : ""}
+                </span>
+              </span>
+            )}
           </div>
         )}
       </div>
 
-      <div className="p-3 sm:p-4 flex flex-col grow justify-between">
-        <div>
-          <div className="flex items-center justify-between gap-1 mb-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 truncate">
-              {product.category || "General"}
-            </span>
-            <span className={`text-[10px] font-semibold whitespace-nowrap ${soldOut ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400"}`}>
-              {soldOut ? "Out of Stock" : "In Stock"}
-            </span>
-          </div>
-          <Link to={`/productDetails/${product._id}`}>
-            <h3 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white line-clamp-2 sm:line-clamp-1 hover:text-[#991b1b] transition-colors">
-              {product.name}
-            </h3>
-          </Link>
-          {distanceLabel && (
-            <p
-              className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-sky-700 dark:text-sky-400 min-w-0"
-              title={product.shop?.name ? `${product.shop.name}, about ${distanceLabel} away (straight line)` : undefined}
-            >
-              <MapPin size={12} className="shrink-0" />
-              <span className="truncate">
-                ~{distanceLabel} away{product.shop?.name ? ` · ${product.shop.name}` : ""}
-              </span>
-            </p>
+      <div className="p-3 sm:p-4 flex flex-col grow gap-2">
+        <span className="type-micro uppercase text-[#6B7280] dark:text-slate-400 truncate">{product.category || "General"}</span>
+        <Link to={`/productDetails/${product._id}`}>
+          <h3 data-slot="product-name" className="type-h3 text-[#121417] dark:text-white line-clamp-2 hover:text-[#D9532F] transition-colors">{product.name}</h3>
+        </Link>
+
+        <p data-slot="product-price" className="flex flex-wrap items-baseline gap-x-1.5 mt-auto">
+          <span className="text-base font-bold text-[#121417] dark:text-white">{money(product.price)}</span>
+          {originalPrice > product.price && (
+            <>
+              <span className="text-[#6B7280]" aria-hidden="true">/</span>
+              <span className="text-xs text-[#6B7280] line-through">{money(originalPrice)}</span>
+            </>
           )}
-        </div>
+        </p>
 
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-baseline gap-x-1.5">
-            <span className="text-base font-black text-slate-900 dark:text-white">₹{product.price}</span>
-            {originalPrice > product.price && (
-              <span className="text-[11px] text-slate-400 line-through">₹{originalPrice}</span>
-            )}
-          </div>
-
-          <motion.button
-            whileTap={{ scale: 0.85 }}
-            onClick={handleAddToCart}
-            disabled={loadingCart || soldOut}
-            aria-label={`Add ${product.name} to bag`}
-            className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${
-              cartSuccess
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-[#991b1b] dark:hover:bg-[#991b1b] dark:hover:text-white"
-            }`}
-          >
-            {cartSuccess ? (
-              <Check size={15} />
-            ) : loadingCart ? (
-              <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-            ) : (
-              <ShoppingCart size={15} />
-            )}
-          </motion.button>
-        </div>
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          onClick={handleAddToCart}
+          disabled={loadingCart || soldOut}
+          aria-label={`${ctaLabel}: ${product.name}`}
+          className={`w-full min-h-10 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed ${
+            soldOut
+              ? "bg-[#F3F4F6] dark:bg-slate-800 border-[#E5E7EB] dark:border-white/10 text-[#9CA3AF]"
+              : cartSuccess
+                ? "bg-emerald-50 dark:bg-emerald-950/30 border-[#10B981] text-[#047857] dark:text-emerald-400"
+                : "bg-white dark:bg-transparent border-[#D1D5DB] dark:border-white/20 text-[#121417] dark:text-white hover:border-[#D9532F] hover:text-[#D9532F] hover:shadow-[0_0_0_3px_rgba(217,83,47,0.12)]"
+          }`}
+        >
+          {loadingCart ? (
+            <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+          ) : cartSuccess ? (
+            <Check size={16} />
+          ) : (
+            !soldOut && <ShoppingBag size={16} />
+          )}
+          {ctaLabel}
+        </motion.button>
       </div>
     </article>
   );

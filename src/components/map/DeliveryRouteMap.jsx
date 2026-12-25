@@ -20,7 +20,7 @@ const emojiIcon = (emoji, bg, size = 38) =>
     iconAnchor: [size / 2, size / 2],
     html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:${size / 2}px">${emoji}</div>`,
   });
-const storeIcon = emojiIcon("🏪", "#0ea5e9");
+const storeIcon = emojiIcon("🏪", "#0284C7");
 const homeIcon = emojiIcon("🏠", "#10b981");
 const riderIcon = emojiIcon("🛵", "#ffffff", 40);
 
@@ -85,7 +85,7 @@ export default function DeliveryRouteMap({ orderId, status }) {
   if (!data.customer) return <Notice text="No delivery pin was added to this order, so the route map is unavailable." />;
   if (!route) {
     return (
-      <div className="h-64 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 flex items-center justify-center text-xs text-slate-500 gap-2">
+      <div className="h-64 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 flex items-center justify-center text-xs text-slate-500 gap-2">
         <Loader2 size={16} className="animate-spin" /> Finding the road route…
       </div>
     );
@@ -110,10 +110,10 @@ export default function DeliveryRouteMap({ orderId, status }) {
   const ahead = [rider.position].concat(route.points.slice(rider.index + 1));
 
   return (
-    <div className="bg-white dark:bg-[#131b2e] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-[#181B20] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
       <div className="p-3.5 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <MapPin className="text-[#991b1b] shrink-0" size={16} />
+          <MapPin className="text-[#D9532F] shrink-0" size={16} />
           <span className="text-xs font-bold text-slate-800 dark:text-white truncate">{headline}</span>
         </div>
         {outForDelivery && !done && (

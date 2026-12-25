@@ -1,16 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Package,
-  MapPin,
-  Heart,
-  Settings,
-  LogOut,
-  CreditCard,
-  User as UserIcon,
-  Store,
-  ShieldCheck,
-  CheckCircle,
-} from "lucide-react";
+import { Package, Heart, Settings, LogOut, CreditCard, Store, ShieldCheck, CheckCircle } from "lucide-react";
 import useSession from "../hooks/useSession";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
@@ -60,144 +49,90 @@ export default function Profile() {
     }
   };
 
-  const menuItems = [
-    {
-      icon: Package,
-      label: "My Orders & Tracking",
-      desc: "Track real-time delivery or re-order past items",
-      color: "text-[#0ea5e9] bg-sky-50 dark:bg-sky-950/50",
-      path: "/order",
-    },
-    {
-      icon: Heart,
-      label: "My Saved Wishlist",
-      desc: "Items you've bookmarked for later purchase",
-      color: "text-[#dc143c] bg-rose-50 dark:bg-rose-950/50",
-      path: "/wishlist",
-    },
-    {
-      icon: CreditCard,
-      label: "Payment & Billing",
-      desc: "Manage cards, UPI handles, and saved methods",
-      color: "text-[#d97706] bg-amber-50 dark:bg-amber-950/50",
-      path: "/payment",
-    },
-    {
-      icon: Settings,
-      label: "Account & Dual API Settings",
-      desc: "Appearance themes, notifications & network mode",
-      color: "text-slate-600 bg-slate-100 dark:bg-slate-800",
-      path: "/settings",
-    },
+  const address = profileData?.address;
+  const hasAddress = Boolean(address?.line1 || address?.city);
+  const isSeller = profileData?.role === "seller";
+  const phone = profileData?.phone || address?.phone;
+
+  const actions = [
+    { icon: Package, label: "My Orders", to: "/order" },
+    { icon: Heart, label: "Saved Wishlist", to: "/wishlist" },
+    isSeller ? { icon: Store, label: "Seller Studio", to: "/deskboard" } : { icon: Store, label: "Become a Seller", to: "/request" },
+    { icon: Settings, label: "Settings", to: "/settings" },
   ];
+  const card = "bg-white dark:bg-[#181B20] border border-[#E5E7EB] dark:border-white/10 rounded-xl";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-[#121417] dark:text-white transition-colors duration-200">
       <Navbar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-        {/* Profile Header Card */}
-        <div className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-[#dc143c] via-[#d97706] to-[#0ea5e9] p-[3px] shadow-lg shadow-rose-500/20">
-              <div className="w-full h-full bg-slate-900 rounded-[21px] flex items-center justify-center text-white font-black text-2xl">
-                {profileData?.name ? profileData.name.charAt(0).toUpperCase() : "U"}
-              </div>
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-4 pb-24">
+        <section className={`${card} p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-[#FBEDE6] text-[#D9532F] flex items-center justify-center text-2xl font-bold">
+              {profileData?.name ? profileData.name.charAt(0).toUpperCase() : "U"}
             </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                  {profileData?.name || "NEO Member"}
-                </h1>
-                <span className="p-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600" title="Verified">
-                  <CheckCircle size={14} />
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 mt-0.5">{profileData?.email}</p>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-50 dark:bg-rose-950/50 text-[#dc143c] border border-rose-500/20">
-                  {profileData?.role === "seller" ? "Merchant Partner" : "Shopper Member"}
-                </span>
-                <span className="text-[11px] text-slate-400">
-                  Joined {new Date(profileData?.createdAt || Date.now()).getFullYear()}
-                </span>
-              </div>
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold truncate">{profileData?.name || "NEO Member"}</h1>
+              <p className="text-sm text-[#6B7280] truncate">
+                {profileData?.email}
+                {phone ? ` • ${phone}` : ""}
+              </p>
             </div>
           </div>
+          <span className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D9532F] text-white text-xs font-medium">
+            <CheckCircle size={14} /> {isSeller ? "Merchant Partner" : "Verified Customer"}
+          </span>
+        </section>
 
-          {/* Seller Status CTA */}
-          <div className="shrink-0">
-            {profileData?.role === "seller" ? (
-              <Link
-                to="/deskboard"
-                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#d97706] to-[#f59e0b] text-white text-xs font-black shadow-lg shadow-amber-500/25 flex items-center gap-2 hover:scale-105 transition-all"
-              >
-                <Store size={16} /> Open Seller Studio
-              </Link>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section className={`${card} p-4 sm:p-5 flex flex-col`} aria-labelledby="addr-h">
+            <h2 id="addr-h" className="text-base font-semibold mb-3">Saved Delivery Address</h2>
+            {hasAddress ? (
+              <>
+                <span className="self-start px-2 py-0.5 rounded-md bg-[#FBEDE6] text-[#D9532F] text-xs font-medium mb-2">Default</span>
+                <p className="text-sm leading-6">
+                  {address.fullName && <span className="block font-medium">{address.fullName}</span>}
+                  {[address.line1, address.line2].filter(Boolean).join(", ")}
+                  <br />
+                  {[address.city, address.state].filter(Boolean).join(", ")}
+                  {address.pincode ? ` - ${address.pincode}` : ""}
+                </p>
+              </>
             ) : (
-              <Link
-                to="/request"
-                className="px-5 py-3 rounded-2xl border-2 border-[#d97706] text-[#d97706] hover:bg-[#d97706] hover:text-white text-xs font-black transition-all flex items-center gap-2"
-              >
-                <Store size={16} /> Become a Seller
-              </Link>
+              <p className="text-sm text-[#6B7280]">No saved address yet. You enter your delivery address at checkout.</p>
             )}
-          </div>
+            <Link to="/cart" className="mt-4 self-start inline-flex items-center min-h-10 px-4 rounded-lg border border-[#D1D5DB] dark:border-white/20 text-sm font-medium hover:border-[#D9532F] hover:text-[#D9532F]">
+              {hasAddress ? "Edit Address" : "Go to Bag"}
+            </Link>
+          </section>
+
+          <section className={`${card} p-4 sm:p-5 flex flex-col`} aria-labelledby="pay-h">
+            <h2 id="pay-h" className="text-base font-semibold mb-3">Saved Payment Methods</h2>
+            <p className="text-sm text-[#6B7280]">Manage your UPI handles and cards, or choose Cash on Delivery at checkout.</p>
+            <ul className="mt-3 text-sm space-y-2">
+              <li className="flex items-center gap-2"><CreditCard size={16} className="text-[#6B7280]" /> UPI handles and cards</li>
+              <li className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#6B7280]" /> Cash on Delivery</li>
+            </ul>
+            <Link to="/payment" className="mt-4 flex items-center justify-center gap-1.5 min-h-11 rounded-lg border border-dashed border-[#D9532F] text-[#D9532F] text-sm font-medium hover:bg-[#FBEDE6]/60">
+              + Add New Payment Method
+            </Link>
+          </section>
         </div>
 
-        {/* Quick Menu Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {menuItems.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={idx}
-                to={item.path}
-                className="p-5 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-lg hover:border-[#dc143c]/30 transition-all flex items-center gap-4 group"
-              >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${item.color}`}>
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#dc143c] transition-colors">
-                    {item.label}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Sign Out Card */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm flex items-center justify-between">
-          <div>
-            <h3 className="text-sm font-bold text-slate-800 dark:text-white">
-              Terminate Active Session
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Securely sign out of this device. Your cart and wishlist will remain saved.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <LogOut size={14} /> Log Out
+        <nav aria-label="Account shortcuts" className={`${card} grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB] dark:divide-white/10 overflow-hidden`}>
+          {actions.map(({ icon: Icon, label, to }) => (
+            <Link key={label} to={to} className="min-h-14 flex items-center justify-center gap-2 text-sm font-medium hover:bg-[#FBEDE6]/50 dark:hover:bg-white/5 hover:text-[#D9532F] border-[#E5E7EB] dark:border-white/10 [&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:border-r-0">
+              <Icon size={16} /> {label}
+            </Link>
+          ))}
+          <button onClick={() => setIsModalOpen(true)} className="min-h-14 col-span-2 sm:col-span-1 flex items-center justify-center gap-2 text-sm font-medium text-[#B91C1C] hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">
+            <LogOut size={16} /> Log Out
           </button>
-        </div>
+        </nav>
       </main>
 
-      {/* Sign Out Confirmation Modal */}
-      {isModalOpen && (
-        <SignOutModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          onConfirm={handleLogout}
-        />
-      )}
+      {isModalOpen && <SignOutModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onConfirm={handleLogout} />}
 
       <Footer />
     </div>

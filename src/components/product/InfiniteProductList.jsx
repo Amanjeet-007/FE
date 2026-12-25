@@ -1,12 +1,11 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef } from "react";
-import { PackageSearch, WifiOff } from "lucide-react";
 import ProductGrid from "./ProductGrid";
 import EmptyState from "../ui/EmptyState";
 
 // After this many pages we switch to a button, so the footer stays reachable.
 const AUTO_PAGES = 4;
-const PRIMARY = "px-5 py-2.5 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-bold cursor-pointer";
+const PRIMARY = "px-5 py-2.5 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white text-xs font-bold cursor-pointer";
 
 export default function InfiniteProductList({ list, emptyTitle, emptyMessage, emptyActions, showDistance = false }) {
   const { items, total, page, hasMore, status, error, loadMore, retry } = list;
@@ -27,15 +26,15 @@ export default function InfiniteProductList({ list, emptyTitle, emptyMessage, em
 
   if (status === "error" && items.length === 0) {
     return (
-      <EmptyState icon={WifiOff} title="Could not load products" message={error}>
-        <button onClick={retry} className={PRIMARY}>Try again</button>
+      <EmptyState variant="error" title="Something went wrong" message={error || "Connection failed. Please check your network and try again."}>
+        <button onClick={retry} className={PRIMARY}>Reload Page</button>
       </EmptyState>
     );
   }
 
   if (status === "ready" && items.length === 0) {
     return (
-      <EmptyState icon={PackageSearch} title={emptyTitle} message={emptyMessage}>
+      <EmptyState variant="search" title={emptyTitle} message={emptyMessage}>
         {emptyActions}
       </EmptyState>
     );

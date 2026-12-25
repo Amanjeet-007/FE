@@ -29,12 +29,12 @@ export default function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
             System & Theme Settings
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -43,7 +43,7 @@ export default function Settings() {
         </div>
 
         {/* SECTION 1: GLOBAL FESTIVAL & SEASONAL THEME (USER REQUESTED FEATURE) */}
-        <section className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-5">
+        <section className="bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-[#b45309] flex items-center justify-center font-bold">
@@ -65,7 +65,7 @@ export default function Settings() {
         </section>
 
         {/* SECTION 2: DUAL-WAY NETWORKING */}
-        <section className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <section className="bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">
               <Server size={20} />
@@ -87,7 +87,7 @@ export default function Settings() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500">Mode Selection:</span>
-              <span className="font-bold uppercase text-[#991b1b]">{currentMode}</span>
+              <span className="font-bold uppercase text-[#D9532F]">{currentMode}</span>
             </div>
           </div>
 
@@ -114,7 +114,7 @@ export default function Settings() {
                 onClick={() => handleModeChange(option.id)}
                 className={`p-3.5 rounded-2xl border flex items-start justify-between cursor-pointer transition-all ${
                   currentMode === option.id
-                    ? "border-[#991b1b] bg-rose-50/40 dark:bg-rose-950/20"
+                    ? "border-[#D9532F] bg-rose-50/40 dark:bg-rose-950/20"
                     : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
                 }`}
               >
@@ -125,7 +125,7 @@ export default function Settings() {
                       name="apiMode"
                       checked={currentMode === option.id}
                       onChange={() => handleModeChange(option.id)}
-                      className="accent-[#991b1b]"
+                      className="accent-[#D9532F]"
                     />
                     <span className="text-xs font-bold text-slate-800 dark:text-white">
                       {option.title}
@@ -141,7 +141,7 @@ export default function Settings() {
         </section>
 
         {/* SECTION 3: APPEARANCE */}
-        <section className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <section className="bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">
               <Palette size={20} />
@@ -164,7 +164,7 @@ export default function Settings() {
               }}
               className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-all ${
                 theme === "light"
-                  ? "border-[#991b1b] bg-rose-50/50 text-[#991b1b] font-bold"
+                  ? "border-[#D9532F] bg-orange-50/50 text-[#D9532F] font-bold"
                   : "border-slate-200 dark:border-slate-700"
               }`}
             >
@@ -179,7 +179,7 @@ export default function Settings() {
               }}
               className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-all ${
                 theme === "dark"
-                  ? "border-[#991b1b] bg-rose-950/30 text-[#991b1b] font-bold"
+                  ? "border-[#D9532F] bg-rose-950/30 text-[#D9532F] font-bold"
                   : "border-slate-200 dark:border-slate-700"
               }`}
             >
@@ -190,7 +190,7 @@ export default function Settings() {
         </section>
 
         {/* SECTION 4: NOTIFICATIONS */}
-        <section className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+        <section className="bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold">
               <Bell size={20} />
@@ -227,7 +227,7 @@ export default function Settings() {
                       [item.key]: e.target.checked,
                     })
                   }
-                  className="w-4 h-4 accent-[#991b1b]"
+                  className="w-4 h-4 accent-[#D9532F]"
                 />
               </label>
             ))}
@@ -236,7 +236,7 @@ export default function Settings() {
           <div className="flex justify-end pt-2">
             <button
               onClick={handleSavePreferences}
-              className="px-5 py-2.5 rounded-xl bg-[#991b1b] text-white text-xs font-bold hover:bg-[#7f1d1d] cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#D9532F] text-white text-xs font-bold hover:bg-[#B8431F] cursor-pointer"
             >
               {savedSuccess ? "Saved!" : "Save Preferences"}
             </button>

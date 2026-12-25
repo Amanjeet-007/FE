@@ -60,7 +60,7 @@ export default function AdsSlider() {
             <span className="bg-black/60 backdrop-blur-md text-white text-[9px] uppercase tracking-[0.2em] font-bold w-fit px-3 py-1 rounded-full mb-2.5">
               {el.tag}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black mb-1 drop-shadow-sm">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-1 drop-shadow-sm">
               {el.heading}
             </h2>
             <p className="text-slate-200 text-xs sm:text-sm mb-4 opacity-90 max-w-sm">

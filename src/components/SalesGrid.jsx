@@ -65,9 +65,9 @@ export default function SaleGrid() {
       {/* Explore All Drops Card */}
       <Link
         to="/store"
-        className="relative overflow-hidden rounded-3xl group h-36 sm:h-auto bg-slate-900 dark:bg-[#131b2e] border border-slate-800 p-4 flex flex-col justify-between hover:border-slate-600 transition-all duration-300 shadow-sm"
+        className="relative overflow-hidden rounded-3xl group h-36 sm:h-auto bg-slate-900 dark:bg-[#181B20] border border-slate-800 p-4 flex flex-col justify-between hover:border-slate-600 transition-all duration-300 shadow-sm"
       >
-        <div className="w-8 h-8 rounded-xl bg-[#991b1b] flex items-center justify-center text-white text-xs font-bold">
+        <div className="w-8 h-8 rounded-xl bg-[#D9532F] flex items-center justify-center text-white text-xs font-bold">
           N
         </div>
         <div>

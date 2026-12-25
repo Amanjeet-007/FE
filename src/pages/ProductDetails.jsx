@@ -179,7 +179,7 @@ export default function ProductDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19]">
+      <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115]">
         <Navbar />
         <div className="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-2 gap-10" role="status" aria-label="Loading product">
           <Skeleton className="aspect-square" />
@@ -197,13 +197,13 @@ export default function ProductDetails() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19]">
+      <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115]">
         <Navbar />
         <div className="max-w-md mx-auto p-12 text-center">
           <h2 className="text-xl font-bold mb-4">Product Not Found</h2>
           <Link
             to="/store"
-            className="px-5 py-2.5 rounded-xl bg-[#991b1b] text-white text-xs font-bold"
+            className="px-5 py-2.5 rounded-xl bg-[#D9532F] text-white text-xs font-bold"
           >
             Back to Store
           </Link>
@@ -219,19 +219,19 @@ export default function ProductDetails() {
     Math.round(((originalPrice - product.price) / originalPrice) * 100);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb Navigation */}
         <nav className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-6 flex items-center gap-2">
-          <Link to="/" className="hover:text-[#991b1b]">
+          <Link to="/" className="hover:text-[#D9532F]">
             Home
           </Link>
           <span>/</span>
           <Link
             to={`/store?category=${product.category}`}
-            className="hover:text-[#991b1b]"
+            className="hover:text-[#D9532F]"
           >
             {product.category}
           </Link>
@@ -242,7 +242,7 @@ export default function ProductDetails() {
         </nav>
 
         {/* Product Hero Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 bg-white dark:bg-[#131b2e] p-6 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 bg-white dark:bg-[#181B20] p-6 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
           {/* LEFT: Image Gallery */}
           <div className="space-y-4">
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-white/5">
@@ -256,7 +256,7 @@ export default function ProductDetails() {
               />
 
               {discountPercent > 0 && (
-                <span className="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-[#991b1b] text-white text-[11px] font-black tracking-wide shadow-sm">
+                <span className="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-[#D9532F] text-white text-[11px] font-bold tracking-wide shadow-sm">
                   -{discountPercent}% OFF
                 </span>
               )}
@@ -267,8 +267,8 @@ export default function ProductDetails() {
                 aria-pressed={inWishlist}
                 className={`absolute top-4 right-4 p-2.5 rounded-xl backdrop-blur-md transition-all shadow-sm ${
                   inWishlist
-                    ? "bg-[#991b1b] text-white"
-                    : "bg-white/90 dark:bg-black/60 text-slate-700 dark:text-white hover:text-[#991b1b]"
+                    ? "bg-[#D9532F] text-white"
+                    : "bg-white/90 dark:bg-black/60 text-slate-700 dark:text-white hover:text-[#D9532F]"
                 }`}
               >
                 <Heart size={18} fill={inWishlist ? "currentColor" : "none"} />
@@ -284,7 +284,7 @@ export default function ProductDetails() {
                     onClick={() => setSelectedImage(img.name)}
                     className={`w-18 h-18 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                       selectedImage === img.name
-                        ? "border-[#991b1b] opacity-100"
+                        ? "border-[#D9532F] opacity-100"
                         : "border-slate-200 dark:border-slate-700 opacity-60 hover:opacity-100"
                     }`}
                   >
@@ -314,7 +314,7 @@ export default function ProductDetails() {
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2.5 leading-snug">
+              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2.5 leading-snug">
                 {product.name}
               </h1>
 
@@ -335,7 +335,7 @@ export default function ProductDetails() {
 
               {/* Clean Luxury Price Section (No Harsh Gradients) */}
               <div className="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-white/5 flex items-baseline gap-3">
-                <span className="text-3xl font-black text-slate-900 dark:text-white">
+                <span className="text-3xl font-bold text-slate-900 dark:text-white">
                   ₹{product.price}
                 </span>
                 {originalPrice > product.price && (
@@ -343,7 +343,7 @@ export default function ProductDetails() {
                     ₹{originalPrice}
                   </span>
                 )}
-                <span className="text-xs font-bold text-[#991b1b] bg-rose-50 dark:bg-rose-950/50 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-bold text-[#D9532F] bg-rose-50 dark:bg-rose-950/50 px-2.5 py-1 rounded-md">
                   You Save ₹{originalPrice - product.price} ({discountPercent}% off)
                 </span>
               </div>
@@ -366,7 +366,7 @@ export default function ProductDetails() {
                         onClick={() => setSelectedColor(c)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                           selectedColor === c
-                            ? "border-[#991b1b] bg-rose-50 dark:bg-rose-950/40 text-[#991b1b] font-bold"
+                            ? "border-[#D9532F] bg-orange-50 dark:bg-orange-950/30 text-[#D9532F] font-bold"
                             : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400"
                         }`}
                       >
@@ -390,7 +390,7 @@ export default function ProductDetails() {
                         onClick={() => setSelectedSize(s)}
                         className={`min-w-10 h-10 px-3.5 rounded-xl text-xs font-semibold border flex items-center justify-center transition-all cursor-pointer whitespace-nowrap ${
                           selectedSize === s
-                            ? "border-[#991b1b] bg-rose-50 dark:bg-rose-950/40 text-[#991b1b] font-bold shadow-sm"
+                            ? "border-[#D9532F] bg-orange-50 dark:bg-orange-950/30 text-[#D9532F] font-bold shadow-sm"
                             : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400"
                         }`}
                       >
@@ -452,7 +452,7 @@ export default function ProductDetails() {
 
                 <button
                   onClick={() => handleAddToCart(true)}
-                  className="py-3.5 px-6 rounded-2xl font-bold text-xs text-white bg-[#991b1b] hover:bg-[#7f1d1d] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="py-3.5 px-6 rounded-2xl font-bold text-xs text-white bg-[#D9532F] hover:bg-[#B8431F] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
                   <Zap size={16} /> Buy Now
                 </button>
@@ -491,11 +491,11 @@ export default function ProductDetails() {
         </div>
 
         {/* Customer Reviews Section */}
-        <section className="mt-12 bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
+        <section className="mt-12 bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <MessageSquare className="text-[#991b1b]" size={20} />
+                <MessageSquare className="text-[#D9532F]" size={20} />
                 Verified Customer Reviews
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -505,7 +505,7 @@ export default function ProductDetails() {
 
             <button
               onClick={() => setShowReviewForm(!showReviewForm)}
-              className="px-4 py-2 rounded-xl bg-[#991b1b] text-white text-xs font-bold hover:bg-[#7f1d1d] transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#D9532F] text-white text-xs font-bold hover:bg-[#B8431F] transition-all cursor-pointer"
             >
               Write a Review
             </button>
@@ -569,7 +569,7 @@ export default function ProductDetails() {
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#991b1b]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#D9532F]"
                 >
                   {submittingReview ? "Posting..." : "Submit Review"}
                 </button>
@@ -587,7 +587,7 @@ export default function ProductDetails() {
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-[#991b1b] text-white font-bold text-[11px] flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-lg bg-[#D9532F] text-white font-bold text-[11px] flex items-center justify-center">
                         {rev.userName ? rev.userName.charAt(0).toUpperCase() : "U"}
                       </div>
                       <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -637,9 +637,9 @@ export default function ProductDetails() {
       </main>
 
       {/* Phone: the main actions stay reachable above the bottom menu while scrolling */}
-      <div className="md:hidden fixed inset-x-0 bottom-bar-offset z-30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-3 py-2 flex items-center gap-2">
+      <div className="md:hidden fixed inset-x-0 bottom-bar-offset z-30 bg-white/95 dark:bg-[#0F1115]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-3 py-2 flex items-center gap-2">
         <div className="min-w-0 pr-1">
-          <p className="text-base font-black leading-tight">₹{product.price * quantity}</p>
+          <p className="text-base font-bold leading-tight">₹{product.price * quantity}</p>
           {quantity > 1 && <p className="text-[10px] text-slate-500">{quantity} items</p>}
         </div>
         <button
@@ -651,7 +651,7 @@ export default function ProductDetails() {
         </button>
         <button
           onClick={() => handleAddToCart(true)}
-          className="grow min-h-11 rounded-xl font-bold text-xs text-white bg-[#991b1b] flex items-center justify-center gap-1.5 cursor-pointer"
+          className="grow min-h-11 rounded-xl font-bold text-xs text-white bg-[#D9532F] flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Zap size={15} /> Buy Now
         </button>

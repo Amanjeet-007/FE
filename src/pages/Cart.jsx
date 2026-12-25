@@ -5,6 +5,7 @@ import Footer from "../components/layout/Footer";
 import { getCart, updateCartQty, deleteProductFromCart } from "../Api/cart";
 import { validateCoupon } from "../Api/coupons";
 import { placeOrder } from "../Api/order";
+import EmptyState from "../components/ui/EmptyState";
 import { Link, useNavigate } from "react-router-dom";
 import useSession from "../hooks/useSession";
 import { useDispatch } from "react-redux";
@@ -188,7 +189,7 @@ export default function Cart() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19]">
+      <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115]">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <ListSkeleton />
@@ -198,14 +199,14 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
-              <ShoppingBag className="text-[#991b1b]" /> Shopping Bag
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+              <ShoppingBag className="text-[#D9532F]" /> Shopping Bag
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               {cart.items.length} items in your order
@@ -214,29 +215,18 @@ export default function Cart() {
 
           <Link
             to="/store"
-            className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#991b1b]"
+            className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#D9532F]"
           >
             <ArrowLeft size={14} /> Back to Catalog
           </Link>
         </div>
 
         {cart.items.length === 0 && !placedOrderInfo ? (
-          <div className="text-center py-20 bg-white dark:bg-[#131b2e] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 shadow-sm">
-            <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
-              <ShoppingBag size={28} />
-            </div>
-            <h2 className="text-lg font-bold text-slate-800 dark:text-white">
-              Your bag is currently empty
-            </h2>
-            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-              Explore our curated marketplace catalog to add handcrafted items.
-            </p>
+          <EmptyState variant="bag" title="Your bag is empty" message="Your shopping bag is empty. Discover curated collections.">
             <Link to="/store">
-              <button className="mt-5 px-6 py-2.5 rounded-xl bg-[#991b1b] text-white font-bold text-xs hover:bg-[#7f1d1d] transition-all cursor-pointer">
-                Discover Catalog
-              </button>
+              <button>Discover Catalog</button>
             </Link>
-          </div>
+          </EmptyState>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* LEFT: CART ITEMS */}
@@ -249,7 +239,7 @@ export default function Cart() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -60 }}
                   key={item.productId}
-                  className="bg-white dark:bg-[#131b2e] p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex gap-4 items-center"
+                  className="bg-white dark:bg-[#181B20] p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex gap-4 items-center"
                 >
                   <img
                     src={
@@ -275,7 +265,7 @@ export default function Cart() {
                       </div>
                       <button
                         onClick={() => handleDelete(item.productId)}
-                        className="p-1.5 text-slate-400 hover:text-[#991b1b] rounded-lg transition-colors"
+                        className="p-1.5 text-slate-400 hover:text-[#D9532F] rounded-lg transition-colors"
                         title="Remove"
                       >
                         <Trash2 size={16} />
@@ -311,7 +301,7 @@ export default function Cart() {
                       </div>
 
                       {/* Subtotal */}
-                      <span className="font-black text-sm text-slate-900 dark:text-white">
+                      <span className="font-bold text-sm text-slate-900 dark:text-white">
                         ₹{item.price * item.quantity}
                       </span>
                     </div>
@@ -326,7 +316,7 @@ export default function Cart() {
               {/* Free Shipping Indicator */}
               <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200/60 dark:border-white/5 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Truck size={15} className="text-[#991b1b]" />
+                  <Truck size={15} className="text-[#D9532F]" />
                   {subtotal > 499
                     ? "Unlocked Free Pan-India Doorstep Delivery"
                     : `Add ₹${499 - subtotal} more for FREE shipping`}
@@ -339,7 +329,7 @@ export default function Cart() {
 
             {/* RIGHT: ORDER SUMMARY */}
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#131b2e] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+              <div className="bg-white dark:bg-[#181B20] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   Order Summary
                 </h2>
@@ -391,14 +381,14 @@ export default function Cart() {
                     </span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-[#991b1b] font-bold">
+                    <div className="flex justify-between text-[#D9532F] font-bold">
                       <span>Discount</span>
                       <span>-₹{discount}</span>
                     </div>
                   )}
-                  <div className="border-t border-slate-200 dark:border-white/10 pt-2.5 flex justify-between font-black text-base text-slate-900 dark:text-white">
+                  <div className="border-t border-slate-200 dark:border-white/10 pt-2.5 flex justify-between font-bold text-base text-slate-900 dark:text-white">
                     <span>Total Amount</span>
-                    <span className="text-[#991b1b]">₹{grandTotal}</span>
+                    <span className="text-[#D9532F]">₹{grandTotal}</span>
                   </div>
                 </div>
 
@@ -422,7 +412,7 @@ export default function Cart() {
                         onClick={() => setSelectedPayment(m.id)}
                         className={`p-2 rounded-xl border text-left font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                           selectedPayment === m.id
-                            ? "border-[#991b1b] bg-rose-50 dark:bg-rose-950/40 text-[#991b1b]"
+                            ? "border-[#D9532F] bg-orange-50 dark:bg-orange-950/30 text-[#D9532F]"
                             : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
                         }`}
                       >
@@ -439,7 +429,7 @@ export default function Cart() {
                   type="submit"
                   form="checkout"
                   disabled={isCheckingOut}
-                  className="w-full py-3.5 rounded-2xl font-bold text-xs text-white bg-[#991b1b] hover:bg-[#7f1d1d] shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-2xl font-bold text-xs text-white bg-[#D9532F] hover:bg-[#B8431F] shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isCheckingOut ? (
                     <span className="flex items-center gap-2">
@@ -465,12 +455,12 @@ export default function Cart() {
         {/* ORDER SUCCESS MODAL (Prevents Disappearing Item Confusion on Browser Back) */}
         {placedOrderInfo && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-[#131b2e] rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl text-center space-y-4">
+            <div className="bg-white dark:bg-[#181B20] rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 dark:border-white/10 shadow-2xl text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 size={36} />
               </div>
 
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                 Order Confirmed!
               </h2>
 
@@ -478,7 +468,7 @@ export default function Cart() {
                 Your order has been safely placed with our merchant partner.
               </p>
 
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold text-[#991b1b]">
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold text-[#D9532F]">
                 Order ID: {placedOrderInfo.orderId || placedOrderInfo._id}
               </div>
 
@@ -487,7 +477,7 @@ export default function Cart() {
                   onClick={() =>
                     navigate(`/order?id=${placedOrderInfo.orderId || placedOrderInfo._id}`, { replace: true })
                   }
-                  className="w-full py-3 rounded-xl bg-[#991b1b] text-white text-xs font-bold hover:bg-[#7f1d1d] transition-all cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-[#D9532F] text-white text-xs font-bold hover:bg-[#B8431F] transition-all cursor-pointer"
                 >
                   Track Order Progress &rarr;
                 </button>

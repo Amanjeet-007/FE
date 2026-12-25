@@ -103,7 +103,7 @@ export default function SearchBar({ className = "" }) {
           aria-controls={listId}
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           autoComplete="off"
-          className="w-full bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 pl-10 pr-10 py-2.5 rounded-2xl text-base md:text-xs border border-transparent focus:border-[#991b1b] focus:bg-white dark:focus:bg-[#131b2e] focus:outline-none transition-all [&::-webkit-search-cancel-button]:hidden"
+          className="w-full bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 pl-10 pr-10 py-2.5 rounded-2xl text-base md:text-xs border border-transparent focus:border-[#D9532F] focus:bg-white dark:focus:bg-[#181B20] focus:outline-none transition-all [&::-webkit-search-cancel-button]:hidden"
         />
         <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
         {query && (
@@ -127,7 +127,7 @@ export default function SearchBar({ className = "" }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#131b2e] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50"
+            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#181B20] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50"
           >
             {suggestions.map((item, i) => (
               <li
@@ -154,7 +154,7 @@ export default function SearchBar({ className = "" }) {
               <button
                 type="button"
                 onClick={() => go(`/searched/${encodeURIComponent(query.trim())}`)}
-                className="w-full px-3 py-2.5 text-xs font-bold text-[#991b1b] text-left cursor-pointer"
+                className="w-full px-3 py-2.5 text-xs font-bold text-[#D9532F] text-left cursor-pointer"
               >
                 See all results for “{query.trim()}” →
               </button>

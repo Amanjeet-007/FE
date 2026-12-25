@@ -214,15 +214,15 @@ export default function OrderTracker() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
-              <Package className="text-[#991b1b]" /> Order Tracking
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+              <Package className="text-[#D9532F]" /> Order Tracking
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Live delivery milestones and courier route
@@ -236,7 +236,7 @@ export default function OrderTracker() {
               value={searchIdInput}
               onChange={(e) => setSearchIdInput(e.target.value.toUpperCase())}
               placeholder="Search Order ID (NEO-...)"
-              className="px-3.5 py-1.5 text-xs rounded-xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-white/10 uppercase font-mono"
+              className="px-3.5 py-1.5 text-xs rounded-xl bg-white dark:bg-[#181B20] border border-slate-200 dark:border-white/10 uppercase font-mono"
             />
             <button
               type="submit"
@@ -256,8 +256,8 @@ export default function OrderTracker() {
                 onClick={() => setSelectedOrder(ord)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   selectedOrder?._id === ord._id
-                    ? "bg-[#991b1b] text-white shadow-sm"
-                    : "bg-white dark:bg-[#131b2e] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10"
+                    ? "bg-[#D9532F] text-white shadow-sm"
+                    : "bg-white dark:bg-[#181B20] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10"
                 }`}
               >
                 {ord.orderId} • ₹{ord.totalAmount}
@@ -267,12 +267,12 @@ export default function OrderTracker() {
         )}
 
         {loading ? (
-          <div className="text-center py-20 bg-white dark:bg-[#131b2e] rounded-3xl p-8 border border-slate-200 dark:border-white/10">
-            <div className="w-10 h-10 border-3 border-[#991b1b] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="text-center py-20 bg-white dark:bg-[#181B20] rounded-3xl p-8 border border-slate-200 dark:border-white/10">
+            <div className="w-10 h-10 border-3 border-[#D9532F] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-slate-500 text-xs font-semibold">Retrieving order details...</p>
           </div>
         ) : !selectedOrder ? (
-          <div className="text-center py-20 bg-white dark:bg-[#131b2e] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 shadow-sm">
+          <div className="text-center py-20 bg-white dark:bg-[#181B20] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 shadow-sm">
             <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
               <Package size={28} />
             </div>
@@ -283,7 +283,7 @@ export default function OrderTracker() {
               Place an order from our catalog to view real-time delivery tracking.
             </p>
             <Link to="/store">
-              <button className="mt-5 px-6 py-2.5 rounded-xl bg-[#991b1b] text-white font-bold text-xs hover:bg-[#7f1d1d] transition-all">
+              <button className="mt-5 px-6 py-2.5 rounded-xl bg-[#D9532F] text-white font-bold text-xs hover:bg-[#B8431F] transition-all">
                 Shop Catalog
               </button>
             </Link>
@@ -293,9 +293,9 @@ export default function OrderTracker() {
             {/* LEFT 2 COLS: TIMELINE & TELEMETRY */}
             <div className="lg:col-span-2 space-y-6">
               {/* Order Status Banner */}
-              <div className="bg-white dark:bg-[#131b2e] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white dark:bg-[#181B20] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-[#991b1b] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-[#D9532F] flex items-center justify-center shrink-0">
                     <Truck size={24} />
                   </div>
                   <div>
@@ -307,7 +307,7 @@ export default function OrderTracker() {
                         {selectedOrder.orderStatus}
                       </span>
                     </div>
-                    <h2 className="text-base font-black text-slate-900 dark:text-white mt-0.5">
+                    <h2 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
                       Estimated Delivery:{" "}
                       {new Date(selectedOrder.estimatedDelivery || Date.now()).toLocaleDateString("en-IN", {
                         weekday: "short",
@@ -343,7 +343,7 @@ export default function OrderTracker() {
                   {selectedOrder.orderStatus !== "delivered" && selectedOrder.orderStatus !== "cancelled" && (
                     <button
                       onClick={handleCancelOrder}
-                      className="px-3.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 text-xs font-semibold hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors cursor-pointer"
                     >
                       Cancel Order
                     </button>
@@ -352,9 +352,9 @@ export default function OrderTracker() {
               </div>
 
               {/* Progress Timeline */}
-              <div className="bg-white dark:bg-[#131b2e] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
+              <div className="bg-white dark:bg-[#181B20] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm">
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                  <Clock size={16} className="text-[#991b1b]" /> Delivery Progress
+                  <Clock size={16} className="text-[#D9532F]" /> Delivery Progress
                 </h3>
 
                 <div className="relative pl-6 sm:pl-8 space-y-7">
@@ -369,7 +369,7 @@ export default function OrderTracker() {
                             status === "completed"
                               ? "bg-emerald-600 text-white"
                               : status === "current"
-                              ? "bg-[#991b1b] text-white ring-4 ring-rose-500/20"
+                              ? "bg-[#D9532F] text-white ring-4 ring-rose-500/20"
                               : "bg-slate-200 dark:bg-slate-700 text-slate-400"
                           }`}
                         >
@@ -385,7 +385,7 @@ export default function OrderTracker() {
                             <h4
                               className={`text-xs font-bold ${
                                 status === "current"
-                                  ? "text-[#991b1b]"
+                                  ? "text-[#D9532F]"
                                   : status === "completed"
                                   ? "text-slate-900 dark:text-white"
                                   : "text-slate-400"
@@ -394,7 +394,7 @@ export default function OrderTracker() {
                               {st.title}
                             </h4>
                             {status === "current" && (
-                              <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-[#991b1b]">
+                              <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-[#D9532F]">
                                 Current Stage
                               </span>
                             )}
@@ -422,9 +422,9 @@ export default function OrderTracker() {
 
             {/* RIGHT COL: PACKAGE CONTENTS */}
             <div className="space-y-4">
-              <div className="bg-white dark:bg-[#131b2e] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
+              <div className="bg-white dark:bg-[#181B20] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
                 <h3 className="font-bold text-xs uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <ShoppingBag size={14} className="text-[#991b1b]" /> Order Items
+                  <ShoppingBag size={14} className="text-[#D9532F]" /> Order Items
                 </h3>
 
                 <div className="divide-y divide-slate-100 dark:divide-white/5">
@@ -461,22 +461,22 @@ export default function OrderTracker() {
                     </span>
                   </div>
                   {selectedOrder.discountAmount > 0 && (
-                    <div className="flex justify-between text-[#991b1b] font-bold">
+                    <div className="flex justify-between text-[#D9532F] font-bold">
                       <span>Discount ({selectedOrder.couponCode})</span>
                       <span>-₹{selectedOrder.discountAmount}</span>
                     </div>
                   )}
-                  <div className="flex justify-between font-black text-sm text-slate-900 dark:text-white pt-2 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex justify-between font-bold text-sm text-slate-900 dark:text-white pt-2 border-t border-slate-100 dark:border-white/5">
                     <span>Total Amount</span>
-                    <span className="text-[#991b1b]">₹{selectedOrder.totalAmount}</span>
+                    <span className="text-[#D9532F]">₹{selectedOrder.totalAmount}</span>
                   </div>
                 </div>
               </div>
 
               {/* Delivery Destination */}
-              <div className="bg-white dark:bg-[#131b2e] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-2 text-xs">
+              <div className="bg-white dark:bg-[#181B20] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm space-y-2 text-xs">
                 <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <MapPin size={14} className="text-[#991b1b]" /> Destination Address
+                  <MapPin size={14} className="text-[#D9532F]" /> Destination Address
                 </h3>
                 <p className="font-semibold text-slate-800 dark:text-white">
                   {selectedOrder.shippingAddress?.fullName}

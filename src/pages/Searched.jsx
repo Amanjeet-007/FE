@@ -37,17 +37,17 @@ export default function Searched() {
     setSearchParams(value ? { sort: value } : {}, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] text-slate-900 dark:text-white">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <Link to="/store" className="inline-flex items-center gap-1.5 min-h-10 text-xs font-bold text-[#0ea5e9] hover:underline">
+            <Link to="/store" className="inline-flex items-center gap-1.5 min-h-10 text-xs font-bold text-[#0284C7] hover:underline">
               <ArrowLeft size={14} /> Back to Store
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2">
-              <Search className="text-[#dc143c]" /> Search Results
+            <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+              <Search className="text-[#D9532F]" /> Search Results
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Showing matching items for{" "}
@@ -63,7 +63,7 @@ export default function Searched() {
               value={sort}
               onChange={(e) => handleSort(e.target.value)}
               aria-label="Sort results"
-              className="px-3 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-[#131b2e] border border-slate-200 dark:border-white/10"
+              className="px-3 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-[#181B20] border border-slate-200 dark:border-white/10"
             >
               <option value="">Sort: Relevant</option>
               {location && <option value="nearest">Nearest shop first</option>}
@@ -83,7 +83,7 @@ export default function Searched() {
           emptyTitle={`No products found for “${productname}”`}
           emptyMessage="Check the spelling or try a broader term like “Jacket”, “Watch” or “Tech”."
           emptyActions={
-            <Link to="/store" className="px-5 py-2.5 rounded-xl bg-[#dc143c] text-white text-xs font-bold">
+            <Link to="/store" className="px-5 py-2.5 rounded-xl bg-[#D9532F] text-white text-xs font-bold">
               Browse Full Catalog
             </Link>
           }

@@ -4,37 +4,37 @@
 
 /* ==========================================================================
    NEO THEME SYSTEM: Sophisticated Color Theory (Max 2 Main Accents + Neutrals)
-   Primary: Refined Deep Crimson (#991B1B)
-   Secondary / Accent: Burnished Gold (#D97706 / #B45309)
-   Base: Deep Obsidian Slate (#0B0F19 / #131B2E) & Crisp Light (#F8FAFC / #FFFFFF)
+   Primary: Terracotta (#D9532F)
+   Sale: Amber (#F59E0B)  Success: #10B981  Distance: #0284C7
+   Base: Charcoal #121417 / #0F1115 / #181B20, Cream #FAF9F6, Neutral #F3F4F6, Border #E5E7EB
    ========================================================================== */
 
 :root {
-  --primary-brand: #991b1b;
-  --primary-hover: #7f1d1d;
+  --primary-brand: #D9532F;
+  --primary-hover: #B8431F;
   --secondary-accent: #d97706;
   --secondary-hover: #b45309;
 
-  --bg-page: #f8fafc;
+  --bg-page: #FAF9F6;
   --bg-card: #ffffff;
-  --bg-card-border: #e2e8f0;
-  --text-primary: #0f172a;
+  --bg-card-border: #E5E7EB;
+  --text-primary: #121417;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #6B7280;
 }
 
 .dark {
-  --primary-brand: #991b1b;
-  --primary-hover: #7f1d1d;
+  --primary-brand: #D9532F;
+  --primary-hover: #B8431F;
   --secondary-accent: #d97706;
   --secondary-hover: #b45309;
 
-  --bg-page: #0b0f19;
-  --bg-card: #131b2e;
+  --bg-page: #0F1115;
+  --bg-card: #181B20;
   --bg-card-border: rgba(255, 255, 255, 0.08);
-  --text-primary: #f8fafc;
+  --text-primary: #F3F4F6;
   --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
+  --text-muted: #9CA3AF;
 }
 
 html,
@@ -84,12 +84,12 @@ body {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background: linear-gradient(90deg, #ECEDEF 25%, #F6F6F7 50%, #ECEDEF 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  animation: shimmer 1.5s linear infinite;
 }
 .dark .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background: linear-gradient(90deg, #1F232A 25%, #2A2F38 50%, #1F232A 75%);
   background-size: 200% 100%;
 }
 @keyframes shimmer {
@@ -136,3 +136,11 @@ a, button, [role="button"], select, label, summary { touch-action: manipulation;
 .swipe-x { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
 .swipe-x::-webkit-scrollbar { display: none; }
 .swipe-x > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* ---------- Typography scale (design sheet v1.4) ---------- */
+.type-h1 { font-size: 2rem; line-height: 2.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.type-h2 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.type-h3 { font-size: 1rem; line-height: 1.375rem; font-weight: 500; }
+.type-body { font-size: 0.875rem; line-height: 1.375rem; }
+.type-caption { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.type-micro { font-size: 0.625rem; line-height: 0.875rem; font-weight: 700; letter-spacing: 0.04em; }

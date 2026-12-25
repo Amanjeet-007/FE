@@ -44,7 +44,7 @@ export default function RootLayout() {
             exit={{ opacity: 0, scale: 0.6 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="fixed right-4 bottom-36 md:bottom-24 z-40 p-3 rounded-full bg-[#991b1b] text-white shadow-lg cursor-pointer"
+            className="fixed right-4 bottom-36 md:bottom-24 z-40 p-3 rounded-full bg-[#D9532F] text-white shadow-lg cursor-pointer"
           >
             <ArrowUp size={18} />
           </motion.button>

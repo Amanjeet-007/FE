@@ -19,6 +19,7 @@ import {
 export default function BecomeSeller() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [pending, setPending] = useState(false);
   const [errors, setErrors] = useState({});
   const [shopPin, setShopPin] = useState(null);
 
@@ -70,6 +71,7 @@ export default function BecomeSeller() {
       });
       if (res.data?.success) {
         setSuccess(true);
+        setPending(Boolean(res.data.pending));
         if (res.data.user) {
           saveSession({ ...user, ...res.data.user });
         }
@@ -83,18 +85,18 @@ export default function BecomeSeller() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] font-sans text-slate-900 dark:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0F1115] font-sans text-slate-900 dark:text-white transition-colors duration-200">
       <Navbar />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-[#d97706] border border-amber-500/20 text-xs font-black uppercase tracking-wider mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-[#d97706] border border-amber-500/20 text-xs font-bold uppercase tracking-wider mb-4">
             <Sparkles size={14} /> Join 2,500+ Verified Merchants
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
             Launch Your Brand on{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#dc143c] via-[#d97706] to-[#0ea5e9]">
+            <span className="text-[#D9532F]">
               NEO Marketplace
             </span>
           </h1>
@@ -105,8 +107,8 @@ export default function BecomeSeller() {
 
         {/* 3 Pillar Benefits */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-[#dc143c] flex items-center justify-center font-bold">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-950/30 text-[#D9532F] flex items-center justify-center font-bold">
               <TrendingUp size={24} />
             </div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -117,7 +119,7 @@ export default function BecomeSeller() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-[#d97706] flex items-center justify-center font-bold">
               <Truck size={24} />
             </div>
@@ -129,8 +131,8 @@ export default function BecomeSeller() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#131b2e] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-[#0ea5e9] flex items-center justify-center font-bold">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181B20] border border-slate-200/80 dark:border-white/10 shadow-sm space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-[#0284C7] flex items-center justify-center font-bold">
               <ShieldCheck size={24} />
             </div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -143,35 +145,37 @@ export default function BecomeSeller() {
         </div>
 
         {/* Application Form */}
-        <div className="max-w-2xl mx-auto bg-white dark:bg-[#131b2e] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-xl relative overflow-hidden">
+        <div className="max-w-2xl mx-auto bg-white dark:bg-[#181B20] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-xl relative overflow-hidden">
           {success ? (
             <div className="text-center py-12 space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500 flex items-center justify-center mx-auto">
                 <CheckCircle2 size={36} />
               </div>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                Store Registration Approved!
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                {pending ? "Application received" : "Shop details updated"}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                Your merchant profile is now live. You can immediately access Seller Studio to publish your drops.
+                {pending
+                  ? "Our team will review your shop and approve it shortly. Once approved, sign in again to open Seller Studio."
+                  : "Your merchant profile is updated. You can continue in Seller Studio."}
               </p>
               <div className="pt-4 flex justify-center gap-3">
                 <button
-                  onClick={() => navigate("/deskboard")}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#dc143c] to-[#d97706] text-white text-xs font-bold shadow-lg"
+                  onClick={() => navigate(pending ? "/" : "/deskboard")}
+                  className="px-6 py-3 rounded-xl bg-[#D9532F] hover:bg-[#B8431F] text-white text-xs font-bold shadow-lg"
                 >
-                  Enter Seller Studio Now &rarr;
+                  {pending ? "Back to shopping" : "Open Seller Studio"} &rarr;
                 </button>
               </div>
             </div>
           ) : (
             <>
               <div className="mb-6">
-                <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Store size={20} className="text-[#d97706]" /> Quick Merchant Application
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Fill in your store details to instantly activate your seller privileges.
+                  Fill in your store details. Our team reviews every shop before it goes live.
                 </p>
               </div>
 
@@ -309,7 +313,7 @@ export default function BecomeSeller() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#dc143c] via-[#d97706] to-[#f59e0b] text-white font-bold text-sm shadow-xl shadow-rose-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full mt-4 py-3.5 rounded-2xl bg-[#D9532F] hover:bg-[#B8431F] text-white font-bold text-sm shadow-xl shadow-rose-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">

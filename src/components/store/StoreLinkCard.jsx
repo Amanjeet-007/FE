@@ -37,9 +37,9 @@ export default function StoreLinkCard({ onManage }) {
   const btn = "inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-xl text-xs font-bold cursor-pointer";
 
   return (
-    <section className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131b2e] p-4 flex flex-col lg:flex-row lg:items-center gap-3" aria-label="Your store link">
+    <section className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#181B20] p-4 flex flex-col lg:flex-row lg:items-center gap-3" aria-label="Your store link">
       <div className="flex items-start gap-3 min-w-0 grow">
-        <span className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-[#dc143c] flex items-center justify-center shrink-0"><Link2 size={17} /></span>
+        <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-[#D9532F] flex items-center justify-center shrink-0"><Link2 size={17} /></span>
         <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Your store link {!store.storeEnabled && <span className="normal-case text-amber-600">· currently hidden</span>}
@@ -52,7 +52,7 @@ export default function StoreLinkCard({ onManage }) {
         <button onClick={copy} className={`${btn} bg-slate-900 dark:bg-white text-white dark:text-slate-900`}><Copy size={13} /> Copy link</button>
         <button onClick={() => setPreview(true)} className={`${btn} border border-slate-200 dark:border-white/10`}><Eye size={13} /> Preview</button>
         <a href={link} target="_blank" rel="noopener noreferrer" className={`${btn} border border-slate-200 dark:border-white/10`}><ExternalLink size={13} /> Open</a>
-        {onManage && <button onClick={onManage} className={`${btn} text-[#991b1b]`}>Edit store page</button>}
+        {onManage && <button onClick={onManage} className={`${btn} text-[#D9532F]`}>Edit store page</button>}
       </div>
       {preview && <StorePreview url={link} onClose={() => setPreview(false)} />}
     </section>

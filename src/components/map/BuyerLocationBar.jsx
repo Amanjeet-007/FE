@@ -21,7 +21,7 @@ export default function BuyerLocationBar() {
   };
 
   return (
-    <div className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131b2e] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="mb-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#181B20] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
       <div className="flex items-center gap-2 min-w-0 grow text-xs">
         <MapPin size={16} className="shrink-0 text-sky-600" />
         {location ? (
@@ -73,9 +73,9 @@ export default function BuyerLocationBar() {
           aria-label="Choose your location"
           onClick={(e) => e.target === e.currentTarget && setPicking(false)}
         >
-          <div className="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0b0f19] rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
+          <div className="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0F1115] rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-black text-base">Where should we measure from?</h2>
+              <h2 className="font-bold text-base">Where should we measure from?</h2>
               <button onClick={() => setPicking(false)} aria-label="Close" className="p-1 cursor-pointer"><X size={18} /></button>
             </div>
             <Suspense fallback={<div className="h-80 skeleton rounded-2xl" />}>
@@ -84,7 +84,7 @@ export default function BuyerLocationBar() {
             <button
               onClick={confirm}
               disabled={!draft}
-              className="w-full py-3 rounded-xl bg-[#991b1b] text-white text-sm font-bold cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#D9532F] text-white text-sm font-bold cursor-pointer disabled:opacity-50"
             >
               Use this location
             </button>
